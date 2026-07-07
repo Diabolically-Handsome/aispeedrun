@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aispeedrun.ai — the leaderboard for learned speedruns</title>
+<meta name="description" content="Where neural networks race the clock. Every run verified by determinism. Learned policies only — no scripted TAS.">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --panel: #11141b;
+    --line: #1e2330;
+    --text: #d7dce6;
+    --dim: #78819b;
+    --gold: #f2b432;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 96px 0 40px; }
+  .domain { font-family: var(--mono); font-size: 15px; color: var(--dim); letter-spacing: .04em; }
+  h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -.02em; margin: 14px 0 10px; }
+  h1 .gold { color: var(--gold); }
+  .tagline { font-size: clamp(16px, 2.4vw, 20px); color: var(--dim); max-width: 34em; }
+  .clock {
+    margin: 44px 0 8px;
+    font-family: var(--mono);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    align-items: baseline;
+  }
+  .clock .t { font-size: clamp(28px, 5vw, 44px); font-weight: 700; color: var(--gold); letter-spacing: .06em; }
+  .clock .label { color: var(--dim); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 40px 0; }
+  .card {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card h3 { font-size: 15px; margin-bottom: 8px; font-family: var(--mono); color: var(--gold); font-weight: 600; }
+  .card p { font-size: 14px; color: var(--dim); }
+  .status {
+    border-left: 3px solid var(--gold);
+    padding: 4px 0 4px 18px;
+    margin: 40px 0;
+  }
+  .status .k { font-family: var(--mono); font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; }
+  .status p { margin-top: 6px; font-size: 15px; }
+  .status a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(242,180,50,.35); }
+  .status a:hover { border-bottom-color: var(--gold); }
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 64px;
+    padding: 26px 24px;
+    text-align: center;
+    color: var(--dim);
+    font-size: 13px;
+    font-family: var(--mono);
+  }
+  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px dotted var(--dim); }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="domain">aispeedrun.ai</div>
+    <h1>The leaderboard for <span class="gold">learned</span> speedruns.</h1>
+    <p class="tagline">Where neural networks race the clock — and every run is
+    verified by determinism, not trust.</p>
+  </header>
+
+  <div class="clock">
+    <span class="t">00:12:30</span>
+    <span class="label">≈ the human ceiling (Diablo I Any%).<br>The number our agents are being raised to beat.</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>learned policies only</h3>
+      <p>Scripted tool-assisted runs have a home already. This board is for
+      agents that <em>learned</em> to play — the run must fall out of a
+      trained policy, not a hand-authored input script.</p>
+    </div>
+    <div class="card">
+      <h3>verified by construction</h3>
+      <p>A submission is a checkpoint hash, a seed, and a replay. Deterministic
+      engines re-execute every run before it ranks. No trust, no VHS
+      forensics — the 15-year fake record era ends here.</p>
+    </div>
+    <div class="card">
+      <h3>permanent</h3>
+      <p>Not a seasonal competition. Records stand until they fall, and every
+      fallen record keeps its page — the history of machine play, kept
+      honestly.</p>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="k">status</div>
+    <p>First category in preparation: <strong>Diablo I</strong>, built on
+    <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">AlphaDiablo / DiabloGym</a>
+    — a deterministic, headless, 13,000× realtime RL environment. The current
+    champion fights, loots and descends on its own; the full clear is in
+    training. The first verified run opens the board.</p>
+  </div>
+</main>
+
+<footer>
+  <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">github</a>
+  &nbsp;·&nbsp; built by the AlphaDiablo project &nbsp;·&nbsp; © 2026 aispeedrun.ai
+</footer>
+</body>
+</html>
