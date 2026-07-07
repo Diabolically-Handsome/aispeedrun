@@ -202,6 +202,17 @@
     animation: shimmer 3s linear infinite;
   }
   .tag { font-size: 10px; border: 1px solid var(--line); color: var(--dim); border-radius: 4px; padding: 2px 6px; letter-spacing: .06em; }
+  .medal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-weight: 700; font-size: 12px; font-family: var(--mono);
+  }
+  .m1 { background: linear-gradient(135deg, #f2b432, #ffd970); color: #1a1205; box-shadow: 0 0 14px var(--gold-glow); }
+  .m2 { background: linear-gradient(135deg, #aeb6c4, #dfe4ec); color: #232833; }
+  .m3 { background: linear-gradient(135deg, #b0703a, #d99a63); color: #2a1608; }
+  tr.podium1 td { background: rgba(242, 180, 50, .05); }
+  tr.podium2 td { background: rgba(174, 182, 196, .045); }
+  tr.podium3 td { background: rgba(176, 112, 58, .05); }
   .telemetry { margin-top: 8px; }
   .rules li { margin: 6px 0 6px 18px; color: var(--dim); font-size: 14px; }
   .rules b { color: var(--text); font-weight: 600; }
@@ -342,7 +353,7 @@
         ["verified runs", "0"],
         ["environment", "DiabloGym"]
       ],
-      human: { time: "≈ 12:30", agent: "human world record", note: "reference — does not rank" },
+      human: { time: "≈ 12:30", agent: "human world record", note: "reference · verified Jul 2026" },
       telemetry: [
         ["current champion", "v13 “potions learnable”"],
         ["mean kills / 32 seeds", "35.2"],
@@ -363,15 +374,15 @@
       desc: "The deepest open world ever speedrun. Learned agents already craft " +
             "tools (VPT and after) — the clock is the next frontier.",
       stats: [
-        ["human baseline", "pending"],
-        ["category", "Any% (draft)"],
+        ["human baseline", "6:50.359"],
+        ["category", "Any% RSG · Java 1.16.1"],
         ["verified runs", "—"],
         ["environment", "MineRL-class"]
       ],
-      human: { time: "pending verification", agent: "human world record", note: "reference — does not rank" },
+      human: { time: "6:50.359", agent: "human WR — lowk3y_", note: "reference · verified Jul 2026" },
       rules: [
-        "<b>Category opens</b> when a verification harness exists: seeded world generation + input replay.",
-        "<b>Baseline policy</b> — the human record will be verified and posted before the first agent ranks."
+        "<b>Human baseline verified</b> — 6:50.359 IGT, Any% Random Seed Glitchless, Java 1.16.1 (speedrun.com, July 2026).",
+        "<b>Category opens</b> when a verification harness exists: seeded world generation + input replay."
       ]
     },
     mario: {
@@ -380,15 +391,15 @@
             "limit — the purest test of whether learning can find what search " +
             "already proved.",
       stats: [
-        ["human baseline", "pending"],
-        ["category", "Any% (draft)"],
+        ["human baseline", "4:54.365"],
+        ["theoretical limit", "4:54.265"],
         ["verified runs", "—"],
-        ["environment", "NES · frame-exact"]
+        ["category", "Any% · NES"]
       ],
-      human: { time: "pending verification", agent: "human world record", note: "reference — does not rank" },
+      human: { time: "4:54.365", agent: "human WR — LeKukie", note: "reference · verified Jul 2026" },
       rules: [
-        "<b>Frame-exact emulation</b> — deterministic NES core, input log is the replay.",
-        "<b>TAS-limit context</b> — the known theoretical limit will be shown beside the board as a second reference line."
+        "<b>Human baseline verified</b> — 4:54.365, Any% (speedrun.com, July 2026) — just 0.100s above the frame-perfect theoretical limit of 4:54.265.",
+        "<b>Frame-exact emulation</b> — deterministic NES core, input log is the replay."
       ]
     },
     contra: {
@@ -396,13 +407,14 @@
       desc: "Thirty lives, none wasted. Bullet-dodging under a timer — reactive " +
             "control at its rawest.",
       stats: [
-        ["human baseline", "pending"],
-        ["category", "Any% (draft)"],
+        ["human baseline", "9:47.550"],
+        ["category", "Any% · NES"],
         ["verified runs", "—"],
         ["environment", "NES · run & gun"]
       ],
-      human: { time: "pending verification", agent: "human world record", note: "reference — does not rank" },
+      human: { time: "9:47.550", agent: "human WR — k1ngk0opa", note: "reference · verified Jul 2026" },
       rules: [
+        "<b>Human baseline verified</b> — 9:47.550, Any% (speedrun.com, July 2026).",
         "<b>Frame-exact emulation</b> — deterministic NES core, input log is the replay.",
         "<b>No-death subcategory</b> planned alongside Any%."
       ]
@@ -500,9 +512,13 @@
     rows += '<tr class="human"><td class="rank">—</td><td>' + esc(c.human.time) + "</td><td>" +
             esc(c.human.agent) + ' <span class="tag">HUMAN REFERENCE</span></td><td>—</td><td>—</td><td>' +
             esc(c.human.note) + "</td></tr>";
-    rows += '<tr class="ghost"><td class="rank">1</td><td class="await">--:--:--</td>' +
+    rows += '<tr class="ghost podium1"><td><span class="medal m1">1</span></td><td class="await">--:--:--</td>' +
             '<td class="await">awaiting the first verified run</td>' +
             "<td>—</td><td>—</td><td>reserved</td></tr>";
+    rows += '<tr class="ghost podium2"><td><span class="medal m2">2</span></td><td>--:--:--</td>' +
+            "<td>reserved</td><td>—</td><td>—</td><td>reserved</td></tr>";
+    rows += '<tr class="ghost podium3"><td><span class="medal m3">3</span></td><td>--:--:--</td>' +
+            "<td>reserved</td><td>—</td><td>—</td><td>reserved</td></tr>";
     document.getElementById("runRows").innerHTML = rows;
     var tw = document.getElementById("telemetryWrap");
     if (c.telemetry) {
