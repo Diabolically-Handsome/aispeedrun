@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aispeedrun.ai — the leaderboard for learned speedruns</title>
 <meta name="description" content="Where neural networks race the clock. Every run verified by determinism. Learned policies only — no scripted TAS.">
+<meta name="theme-color" content="#0a0c10">
 <style>
   :root {
     --bg: #0a0c10;
@@ -13,7 +14,28 @@
     --text: #d7dce6;
     --dim: #78819b;
     --gold: #f2b432;
+    --gold-line: rgba(242, 180, 50, .35);
     --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --line: #e2e5ee;
+    --text: #1b202c;
+    --dim: #5d6579;
+    --gold: #a87508;
+    --gold-line: rgba(168, 117, 8, .35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --line: #e2e5ee;
+      --text: #1b202c;
+      --dim: #5d6579;
+      --gold: #a87508;
+      --gold-line: rgba(168, 117, 8, .35);
+    }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -24,7 +46,24 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    transition: background .25s ease, color .25s ease;
   }
+  .theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .theme-toggle:hover { color: var(--gold); border-color: var(--gold-line); }
   main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 0 24px; }
   header { padding: 96px 0 40px; }
   .domain { font-family: var(--mono); font-size: 15px; color: var(--dim); letter-spacing: .04em; }
@@ -61,7 +100,7 @@
   }
   .status .k { font-family: var(--mono); font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; }
   .status p { margin-top: 6px; font-size: 15px; }
-  .status a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(242,180,50,.35); }
+  .status a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
   .status a:hover { border-bottom-color: var(--gold); }
   footer {
     border-top: 1px solid var(--line);
@@ -77,6 +116,7 @@
 </style>
 </head>
 <body>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐ theme</button>
 <main>
   <header>
     <div class="domain">aispeedrun.ai</div>
@@ -125,5 +165,23 @@
   <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">github</a>
   &nbsp;·&nbsp; built by the AlphaDiablo project &nbsp;·&nbsp; © 2026 aispeedrun.ai
 </footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  function current() {
+    var forced = root.getAttribute("data-theme");
+    if (forced) return forced;
+    return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
