@@ -37,7 +37,6 @@
     --chip-planned: #e7eaf2;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -51,9 +50,7 @@
   }
   body::before {
     content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -3;
+    position: fixed; inset: 0; z-index: -3;
     background-image:
       linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -63,111 +60,74 @@
   }
   body::after {
     content: "";
-    position: fixed;
-    top: -220px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 900px;
-    height: 420px;
-    z-index: -2;
+    position: fixed; top: -220px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 420px; z-index: -2;
     background: radial-gradient(ellipse at center, var(--gold-glow), transparent 65%);
-    opacity: .55;
-    pointer-events: none;
+    opacity: .55; pointer-events: none;
   }
   #embers { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
-  main { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 88px 0 28px; }
+  main { flex: 1; width: 100%; max-width: 940px; margin: 0 auto; padding: 0 24px; }
+  header.hero { padding: 88px 0 28px; }
   .domain { font-family: var(--mono); font-size: 15px; color: var(--dim); letter-spacing: .04em; }
+  .domain a { color: inherit; text-decoration: none; }
   h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -.02em; margin: 14px 0 10px; }
-  h1 .gold {
+  .goldtxt {
     background: linear-gradient(100deg, var(--gold) 20%, var(--gold-hot) 40%, var(--gold) 60%);
     background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: var(--gold);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: var(--gold);
     animation: shimmer 4.5s ease-in-out infinite;
   }
   @keyframes shimmer { 0%, 100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
   .tagline { font-size: clamp(16px, 2.4vw, 20px); color: var(--dim); max-width: 34em; }
-  .ticker {
-    margin-top: 26px;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--dim);
-    letter-spacing: .03em;
-    min-height: 1.6em;
-  }
+  .ticker { margin-top: 26px; font-family: var(--mono); font-size: 13px; color: var(--dim); letter-spacing: .03em; min-height: 1.6em; }
   .ticker .ok { color: var(--gold); }
   .cursor { display: inline-block; margin-left: 4px; color: var(--gold); animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
   .clock {
-    margin: 34px 0 8px;
-    font-family: var(--mono);
+    margin: 34px 0 8px; font-family: var(--mono);
     border: 1px solid var(--line);
     background: linear-gradient(180deg, var(--panel), var(--panel2));
-    border-radius: 10px;
-    padding: 22px 26px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 28px;
-    align-items: baseline;
-    position: relative;
-    overflow: hidden;
+    border-radius: 10px; padding: 22px 26px;
+    display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: baseline;
+    position: relative; overflow: hidden;
   }
   .clock::after {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 90px;
+    content: ""; position: absolute; top: 0; bottom: 0; width: 90px;
     background: linear-gradient(90deg, transparent, var(--gold-glow), transparent);
-    opacity: .18;
-    animation: sweep 5.5s linear infinite;
+    opacity: .18; animation: sweep 5.5s linear infinite;
   }
   @keyframes sweep { from { left: -120px; } to { left: 110%; } }
   .clock .t {
-    font-size: clamp(28px, 5vw, 44px);
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: .06em;
-    text-shadow: 0 0 22px var(--gold-glow);
+    font-size: clamp(28px, 5vw, 44px); font-weight: 700; color: var(--gold);
+    letter-spacing: .06em; text-shadow: 0 0 22px var(--gold-glow);
     font-variant-numeric: tabular-nums;
   }
   .clock .label { color: var(--dim); font-size: 13px; }
 
   .sect {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--dim);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    margin: 44px 0 14px;
+    font-family: var(--mono); font-size: 13px; color: var(--dim);
+    letter-spacing: .12em; text-transform: uppercase; margin: 44px 0 14px;
   }
   .sect::before { content: "// "; color: var(--gold); }
 
   .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  a.cat { display: block; color: inherit; text-decoration: none; }
   .cat {
     border: 1px solid var(--line);
     background: linear-gradient(180deg, var(--panel), var(--panel2));
-    border-radius: 10px;
-    padding: 18px 20px 16px;
+    border-radius: 10px; padding: 18px 20px 16px;
     transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-    position: relative;
+    position: relative; cursor: pointer;
   }
-  .cat:hover {
-    transform: translateY(-3px);
-    border-color: var(--gold-line);
-    box-shadow: 0 8px 30px -12px var(--gold-glow);
-  }
+  .cat:hover { transform: translateY(-3px); border-color: var(--gold-line); box-shadow: 0 8px 30px -12px var(--gold-glow); }
+  .cat .go { position: absolute; right: 16px; bottom: 12px; font-family: var(--mono); font-size: 12px; color: var(--dim); transition: color .18s, transform .18s; }
+  .cat:hover .go { color: var(--gold); transform: translateX(3px); }
   @property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
   .cat.featured::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: 11px;
-    padding: 1px;
+    content: ""; position: absolute; inset: -1px; border-radius: 11px; padding: 1px;
     background: conic-gradient(from var(--spin),
       transparent 0turn, var(--gold) .10turn, var(--gold-hot) .14turn,
       var(--gold) .18turn, transparent .30turn);
@@ -175,89 +135,97 @@
     -webkit-mask-composite: xor;
             mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             mask-composite: exclude;
-    animation: spin 6s linear infinite;
-    pointer-events: none;
+    animation: spin 6s linear infinite; pointer-events: none;
   }
   @keyframes spin { to { --spin: 1turn; } }
   .cat .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
   .cat h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-  .cat h3 .glyph { margin-right: 7px; }
-  .chip {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .08em;
-    padding: 4px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .chip.training {
-    color: var(--gold);
-    border: 1px solid var(--gold-line);
-    background: rgba(242, 180, 50, .09);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
+  .glyph { margin-right: 7px; }
+  .chip { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.training { color: var(--gold); border: 1px solid var(--gold-line); background: rgba(242,180,50,.09); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 12px var(--gold-glow); } }
   .chip.planned { color: var(--dim); border: 1px solid var(--line); background: var(--chip-planned); }
-  .cat table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
-  .cat td { padding: 3px 0; color: var(--dim); }
-  .cat td:last-child { text-align: right; color: var(--text); }
-  .cat .note { margin-top: 10px; font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+  .kv { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+  .kv td { padding: 3px 0; color: var(--dim); }
+  .kv td:last-child { text-align: right; color: var(--text); }
+  .cat .note { margin-top: 10px; font-size: 12.5px; color: var(--dim); line-height: 1.5; padding-right: 30px; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-  .card {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    border-radius: 10px;
-    padding: 20px;
-    transition: transform .18s ease, border-color .18s ease;
-  }
+  .card { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 20px; transition: transform .18s ease, border-color .18s ease; }
   .card:hover { transform: translateY(-2px); border-color: var(--gold-line); }
   .card h3 { font-size: 15px; margin-bottom: 8px; font-family: var(--mono); color: var(--gold); font-weight: 600; }
   .card p { font-size: 14px; color: var(--dim); }
 
-  .status {
-    border-left: 3px solid var(--gold);
-    padding: 4px 0 4px 18px;
-    margin: 44px 0 8px;
-  }
+  .status { border-left: 3px solid var(--gold); padding: 4px 0 4px 18px; margin: 44px 0 8px; }
   .status .k { font-family: var(--mono); font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; }
   .status p { margin-top: 6px; font-size: 15px; }
-  .status a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
-  .status a:hover { border-bottom-color: var(--gold); }
+  .status a, .catmeta a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
+  .status a:hover, .catmeta a:hover { border-bottom-color: var(--gold); }
+
+  /* ---------- category detail view ---------- */
+  .backlink {
+    display: inline-block; margin: 40px 0 0; font-family: var(--mono); font-size: 13px;
+    color: var(--dim); text-decoration: none; border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px;
+    transition: color .2s, border-color .2s, transform .2s;
+  }
+  .backlink:hover { color: var(--gold); border-color: var(--gold-line); transform: translateX(-3px); }
+  .cathead { padding: 26px 0 6px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cathead h2 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -.02em; }
+  .catmeta { color: var(--dim); font-size: 14.5px; max-width: 44em; margin-top: 2px; }
+  .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0 8px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px;
+    background: linear-gradient(180deg, var(--panel), var(--panel2));
+  }
+  .stat .k { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+  .stat .v { font-family: var(--mono); font-size: 17px; color: var(--gold); margin-top: 3px; font-weight: 600; }
+
+  .board { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .board-scroll { overflow-x: auto; }
+  table.runs { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; min-width: 560px; }
+  table.runs th {
+    text-align: left; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--dim); padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: var(--panel2); font-weight: 600;
+  }
+  table.runs td { padding: 13px 16px; border-bottom: 1px solid var(--line); color: var(--text); }
+  table.runs tr:last-child td { border-bottom: none; }
+  table.runs .rank { color: var(--gold); font-weight: 700; }
+  tr.human td { color: var(--dim); font-style: italic; background: color-mix(in srgb, var(--panel2) 60%, transparent); }
+  tr.human .rank { color: var(--dim); font-weight: 400; }
+  tr.ghost td { color: var(--dim); }
+  tr.ghost .await {
+    background: linear-gradient(100deg, var(--dim) 30%, var(--gold) 50%, var(--dim) 70%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+  .tag { font-size: 10px; border: 1px solid var(--line); color: var(--dim); border-radius: 4px; padding: 2px 6px; letter-spacing: .06em; }
+  .telemetry { margin-top: 8px; }
+  .rules li { margin: 6px 0 6px 18px; color: var(--dim); font-size: 14px; }
+  .rules b { color: var(--text); font-weight: 600; }
 
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
+  .hidden { display: none !important; }
 
   footer {
-    border-top: 1px solid var(--line);
-    margin-top: 64px;
-    padding: 26px 24px;
-    text-align: center;
-    color: var(--dim);
-    font-size: 13px;
-    font-family: var(--mono);
+    border-top: 1px solid var(--line); margin-top: 64px; padding: 26px 24px;
+    text-align: center; color: var(--dim); font-size: 13px; font-family: var(--mono);
   }
   footer a { color: var(--dim); text-decoration: none; border-bottom: 1px dotted var(--dim); }
   footer a:hover { color: var(--text); }
   .theme-toggle {
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 10;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--dim);
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 7px 14px;
-    cursor: pointer;
-    transition: color .2s, border-color .2s;
+    position: fixed; top: 18px; right: 18px; z-index: 10;
+    font-family: var(--mono); font-size: 13px; color: var(--dim);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; cursor: pointer; transition: color .2s, border-color .2s;
   }
   .theme-toggle:hover { color: var(--gold); border-color: var(--gold-line); }
 
   @media (prefers-reduced-motion: reduce) {
-    .clock::after, .cat.featured::before, h1 .gold, .chip.training { animation: none; }
+    .clock::after, .cat.featured::before, .goldtxt, .chip.training, tr.ghost .await { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
     #embers { display: none; }
   }
@@ -266,106 +234,87 @@
 <body>
 <canvas id="embers" aria-hidden="true"></canvas>
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐ theme</button>
+
 <main>
-  <header>
-    <div class="domain">aispeedrun.ai</div>
-    <h1>The leaderboard for <span class="gold">learned</span> speedruns.</h1>
-    <p class="tagline">Where neural networks race the clock — and every run is
-    verified by determinism, not trust.</p>
-    <div class="ticker"><span id="tickerText"></span><span class="cursor">▊</span></div>
-  </header>
+  <!-- ============ HOME VIEW ============ -->
+  <div id="view-home">
+    <header class="hero">
+      <div class="domain">aispeedrun.ai</div>
+      <h1>The leaderboard for <span class="goldtxt">learned</span> speedruns.</h1>
+      <p class="tagline">Where neural networks race the clock — and every run is
+      verified by determinism, not trust.</p>
+      <div class="ticker"><span id="tickerText"></span><span class="cursor">▊</span></div>
+    </header>
 
-  <div class="clock reveal">
-    <span class="t" id="raceClock">00:00:00</span>
-    <span class="label">≈ the human ceiling (Diablo I Any%).<br>The number our agents are being raised to beat.</span>
-  </div>
+    <div class="clock reveal">
+      <span class="t" id="raceClock">00:00:00</span>
+      <span class="label">≈ the human ceiling (Diablo I Any%).<br>The number our agents are being raised to beat.</span>
+    </div>
 
-  <div class="sect reveal">categories</div>
-  <div class="cats">
-    <div class="cat featured reveal">
-      <div class="head">
-        <h3><span class="glyph">⚔️</span>Diablo I</h3>
-        <span class="chip training">AGENT IN TRAINING</span>
+    <div class="sect reveal">categories — click one for its board</div>
+    <div class="cats" id="catCards"></div>
+
+    <div class="sect reveal">protocol</div>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>learned policies only</h3>
+        <p>Scripted tool-assisted runs have a home already. This board is for
+        agents that <em>learned</em> to play — the run must fall out of a
+        trained policy, not a hand-authored input script.</p>
       </div>
-      <table>
-        <tr><td>human baseline</td><td>≈ 12:30 (Any%)</td></tr>
-        <tr><td>environment</td><td>DiabloGym · deterministic</td></tr>
-        <tr><td>verified runs</td><td>0 — opens the board</td></tr>
-      </table>
-      <p class="note">The founding category. A headless, 13,000× realtime RL
-      environment; the current champion fights, loots and descends unaided.</p>
+      <div class="card reveal">
+        <h3>verified by construction</h3>
+        <p>A submission is a checkpoint hash, a seed, and a replay. Deterministic
+        engines re-execute every run before it ranks. No trust, no VHS
+        forensics — the 15-year fake record era ends here.</p>
+      </div>
+      <div class="card reveal">
+        <h3>permanent</h3>
+        <p>Not a seasonal competition. Records stand until they fall, and every
+        fallen record keeps its page — the history of machine play, kept
+        honestly.</p>
+      </div>
     </div>
-    <div class="cat reveal">
-      <div class="head">
-        <h3><span class="glyph">⛏️</span>Minecraft</h3>
-        <span class="chip planned">PLANNED</span>
-      </div>
-      <table>
-        <tr><td>human baseline</td><td>pending verification</td></tr>
-        <tr><td>environment</td><td>candidate: MineRL-class</td></tr>
-        <tr><td>verified runs</td><td>—</td></tr>
-      </table>
-      <p class="note">The deepest open world ever speedrun. Learned agents
-      (VPT-era and after) already craft tools — the clock is the next frontier.</p>
-    </div>
-    <div class="cat reveal">
-      <div class="head">
-        <h3><span class="glyph">🍄</span>Super Mario Bros.</h3>
-        <span class="chip planned">PLANNED</span>
-      </div>
-      <table>
-        <tr><td>human baseline</td><td>pending verification</td></tr>
-        <tr><td>environment</td><td>candidate: NES · frame-exact</td></tr>
-        <tr><td>verified runs</td><td>—</td></tr>
-      </table>
-      <p class="note">The classic. Human records sit within frames of the
-      theoretical limit — the purest test of whether learning can find what
-      search already proved.</p>
-    </div>
-    <div class="cat reveal">
-      <div class="head">
-        <h3><span class="glyph">🔫</span>Contra</h3>
-        <span class="chip planned">PLANNED</span>
-      </div>
-      <table>
-        <tr><td>human baseline</td><td>pending verification</td></tr>
-        <tr><td>environment</td><td>candidate: NES · run &amp; gun</td></tr>
-        <tr><td>verified runs</td><td>—</td></tr>
-      </table>
-      <p class="note">Thirty lives, none wasted. Bullet-dodging under a timer —
-      reactive control at its rawest.</p>
+
+    <div class="status reveal">
+      <div class="k">status</div>
+      <p>First category in preparation: <strong>Diablo I</strong>, built on
+      <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">AlphaDiablo / DiabloGym</a>
+      — a deterministic, headless, 13,000× realtime RL environment. The current
+      champion fights, loots and descends on its own; the full clear is in
+      training. The first verified run opens the board.</p>
     </div>
   </div>
 
-  <div class="sect reveal">protocol</div>
-  <div class="grid">
-    <div class="card reveal">
-      <h3>learned policies only</h3>
-      <p>Scripted tool-assisted runs have a home already. This board is for
-      agents that <em>learned</em> to play — the run must fall out of a
-      trained policy, not a hand-authored input script.</p>
+  <!-- ============ CATEGORY VIEW ============ -->
+  <div id="view-cat" class="hidden">
+    <a class="backlink" href="#/">← all categories</a>
+    <div class="cathead">
+      <h2><span class="glyph" id="catGlyph"></span><span id="catName"></span></h2>
+      <span id="catChip"></span>
     </div>
-    <div class="card reveal">
-      <h3>verified by construction</h3>
-      <p>A submission is a checkpoint hash, a seed, and a replay. Deterministic
-      engines re-execute every run before it ranks. No trust, no VHS
-      forensics — the 15-year fake record era ends here.</p>
-    </div>
-    <div class="card reveal">
-      <h3>permanent</h3>
-      <p>Not a seasonal competition. Records stand until they fall, and every
-      fallen record keeps its page — the history of machine play, kept
-      honestly.</p>
-    </div>
-  </div>
+    <p class="catmeta" id="catDesc"></p>
+    <div class="statgrid" id="catStats"></div>
 
-  <div class="status reveal">
-    <div class="k">status</div>
-    <p>First category in preparation: <strong>Diablo I</strong>, built on
-    <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">AlphaDiablo / DiabloGym</a>
-    — a deterministic, headless, 13,000× realtime RL environment. The current
-    champion fights, loots and descends on its own; the full clear is in
-    training. The first verified run opens the board.</p>
+    <div class="sect">leaderboard</div>
+    <div class="board">
+      <div class="board-scroll">
+        <table class="runs">
+          <thead>
+            <tr><th>#</th><th>time</th><th>agent</th><th>policy</th><th>seed</th><th>verified</th></tr>
+          </thead>
+          <tbody id="runRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="telemetryWrap" class="telemetry hidden">
+      <div class="sect">training telemetry — live project</div>
+      <div class="statgrid" id="catTelemetry"></div>
+    </div>
+
+    <div class="sect">category rules</div>
+    <ul class="rules" id="catRules"></ul>
   </div>
 </main>
 
@@ -373,12 +322,95 @@
   <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">github</a>
   &nbsp;·&nbsp; built by the AlphaDiablo project &nbsp;·&nbsp; © 2026 aispeedrun.ai
 </footer>
+
 <script>
 (function () {
   var root = document.documentElement;
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- theme: default DARK; manual toggle with memory ---- */
+  /* ---------- data ---------- */
+  var DATA = {
+    diablo1: {
+      name: "Diablo I", glyph: "⚔️", status: "training",
+      chipText: "AGENT IN TRAINING",
+      desc: "The founding category. A headless, deterministic, 13,000× realtime " +
+            "RL environment built on DevilutionX — actions injected at the " +
+            "network-command layer, every episode reproducible from a seed.",
+      stats: [
+        ["human baseline", "≈ 12:30"],
+        ["category", "Any%"],
+        ["verified runs", "0"],
+        ["environment", "DiabloGym"]
+      ],
+      human: { time: "≈ 12:30", agent: "human world record", note: "reference — does not rank" },
+      telemetry: [
+        ["current champion", "v13 “potions learnable”"],
+        ["mean kills / 32 seeds", "35.2"],
+        ["reaches dungeon L2", "25 / 32"],
+        ["deepest floor", "L4"],
+        ["potion discipline", "0.5% → 93.4%"],
+        ["full clear", "in training"]
+      ],
+      rules: [
+        "<b>Learned policy only</b> — the run must be produced by a trained agent (checkpoint hash submitted).",
+        "<b>Deterministic re-execution</b> — seed + replay re-run on the pinned engine build before ranking.",
+        "<b>Two pools</b> — seeded (fixed seed, route-optimised) and unseeded (distribution over fresh seeds) rank separately.",
+        "<b>Timing</b> — in-game ticks from character creation to Diablo’s death, converted at 20 ticks/s."
+      ]
+    },
+    minecraft: {
+      name: "Minecraft", glyph: "⛏️", status: "planned", chipText: "PLANNED",
+      desc: "The deepest open world ever speedrun. Learned agents already craft " +
+            "tools (VPT and after) — the clock is the next frontier.",
+      stats: [
+        ["human baseline", "pending"],
+        ["category", "Any% (draft)"],
+        ["verified runs", "—"],
+        ["environment", "MineRL-class"]
+      ],
+      human: { time: "pending verification", agent: "human world record", note: "reference — does not rank" },
+      rules: [
+        "<b>Category opens</b> when a verification harness exists: seeded world generation + input replay.",
+        "<b>Baseline policy</b> — the human record will be verified and posted before the first agent ranks."
+      ]
+    },
+    mario: {
+      name: "Super Mario Bros.", glyph: "🍄", status: "planned", chipText: "PLANNED",
+      desc: "The classic. Human records sit within frames of the theoretical " +
+            "limit — the purest test of whether learning can find what search " +
+            "already proved.",
+      stats: [
+        ["human baseline", "pending"],
+        ["category", "Any% (draft)"],
+        ["verified runs", "—"],
+        ["environment", "NES · frame-exact"]
+      ],
+      human: { time: "pending verification", agent: "human world record", note: "reference — does not rank" },
+      rules: [
+        "<b>Frame-exact emulation</b> — deterministic NES core, input log is the replay.",
+        "<b>TAS-limit context</b> — the known theoretical limit will be shown beside the board as a second reference line."
+      ]
+    },
+    contra: {
+      name: "Contra", glyph: "🔫", status: "planned", chipText: "PLANNED",
+      desc: "Thirty lives, none wasted. Bullet-dodging under a timer — reactive " +
+            "control at its rawest.",
+      stats: [
+        ["human baseline", "pending"],
+        ["category", "Any% (draft)"],
+        ["verified runs", "—"],
+        ["environment", "NES · run & gun"]
+      ],
+      human: { time: "pending verification", agent: "human world record", note: "reference — does not rank" },
+      rules: [
+        "<b>Frame-exact emulation</b> — deterministic NES core, input log is the replay.",
+        "<b>No-death subcategory</b> planned alongside Any%."
+      ]
+    }
+  };
+  var ORDER = ["diablo1", "minecraft", "mario", "contra"];
+
+  /* ---------- theme: default DARK, manual toggle with memory ---------- */
   var saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
   root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
@@ -388,7 +420,25 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
-  /* ---- ticker: typewriter ---- */
+  /* ---------- home: category cards ---------- */
+  var cards = document.getElementById("catCards");
+  ORDER.forEach(function (id) {
+    var c = DATA[id];
+    var a = document.createElement("a");
+    a.className = "cat reveal" + (c.status === "training" ? " featured" : "");
+    a.href = "#/cat/" + id;
+    a.innerHTML =
+      '<div class="head"><h3><span class="glyph">' + c.glyph + '</span>' + c.name + '</h3>' +
+      '<span class="chip ' + (c.status === "training" ? "training" : "planned") + '">' + c.chipText + '</span></div>' +
+      '<table class="kv">' + c.stats.slice(0, 3).map(function (s) {
+        return "<tr><td>" + s[0] + "</td><td>" + s[1] + "</td></tr>";
+      }).join("") + "</table>" +
+      '<p class="note">' + c.desc.split("—")[0].trim() + '</p>' +
+      '<span class="go">view board →</span>';
+    cards.appendChild(a);
+  });
+
+  /* ---------- ticker ---------- */
   var line = "> tracking 4 categories · 0 verified runs · verification protocol v0.1 · status: pre-launch";
   var t = document.getElementById("tickerText");
   if (reduced) { t.textContent = line; }
@@ -400,7 +450,7 @@
     })();
   }
 
-  /* ---- clock: roll up to the human ceiling (12:30 = 750s) ---- */
+  /* ---------- clock roll-up ---------- */
   var clock = document.getElementById("raceClock");
   var TARGET = 750;
   function fmt(s) {
@@ -410,34 +460,88 @@
   }
   if (reduced) { clock.textContent = fmt(TARGET); }
   else {
-    var t0 = null;
-    var DUR = 1800;
-    function roll(ts) {
+    var t0 = null, DUR = 1800;
+    (function roll(ts) {
+      if (ts === undefined) return requestAnimationFrame(roll);
       if (!t0) t0 = ts;
       var k = Math.min(1, (ts - t0) / DUR);
-      var ease = 1 - Math.pow(1 - k, 3);
-      clock.textContent = fmt(TARGET * ease);
+      clock.textContent = fmt(TARGET * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(roll);
-    }
-    requestAnimationFrame(roll);
+    })();
   }
 
-  /* ---- scroll reveal ---- */
+  /* ---------- reveal on scroll ---------- */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  function arm(scope) {
+    (scope || document).querySelectorAll(".reveal:not(.in)").forEach(function (el) { io.observe(el); });
+  }
+  arm();
 
-  /* ---- gold embers ---- */
+  /* ---------- router ---------- */
+  var vHome = document.getElementById("view-home");
+  var vCat = document.getElementById("view-cat");
+  function esc(s) { return String(s).replace(/</g, "&lt;"); }
+  function renderCat(id) {
+    var c = DATA[id];
+    if (!c) { location.hash = "#/"; return; }
+    document.getElementById("catGlyph").textContent = c.glyph;
+    document.getElementById("catName").textContent = c.name;
+    document.getElementById("catChip").className = "chip " + (c.status === "training" ? "training" : "planned");
+    document.getElementById("catChip").textContent = c.chipText;
+    document.getElementById("catDesc").textContent = c.desc;
+    document.getElementById("catStats").innerHTML = c.stats.map(function (s) {
+      return '<div class="stat"><div class="k">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + "</div></div>";
+    }).join("");
+    var rows = "";
+    rows += '<tr class="human"><td class="rank">—</td><td>' + esc(c.human.time) + "</td><td>" +
+            esc(c.human.agent) + ' <span class="tag">HUMAN REFERENCE</span></td><td>—</td><td>—</td><td>' +
+            esc(c.human.note) + "</td></tr>";
+    rows += '<tr class="ghost"><td class="rank">1</td><td class="await">--:--:--</td>' +
+            '<td class="await">awaiting the first verified run</td>' +
+            "<td>—</td><td>—</td><td>reserved</td></tr>";
+    document.getElementById("runRows").innerHTML = rows;
+    var tw = document.getElementById("telemetryWrap");
+    if (c.telemetry) {
+      tw.classList.remove("hidden");
+      document.getElementById("catTelemetry").innerHTML = c.telemetry.map(function (s) {
+        return '<div class="stat"><div class="k">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + "</div></div>";
+      }).join("");
+    } else { tw.classList.add("hidden"); }
+    document.getElementById("catRules").innerHTML = c.rules.map(function (r) {
+      return "<li>" + r + "</li>";
+    }).join("");
+    document.title = c.name + " — aispeedrun.ai";
+  }
+  function route() {
+    var h = location.hash;
+    var m = h.match(/^#\/cat\/([a-z0-9]+)$/);
+    if (m && DATA[m[1]]) {
+      vHome.classList.add("hidden");
+      vCat.classList.remove("hidden");
+      renderCat(m[1]);
+      scrollTo(0, 0);
+    } else {
+      vCat.classList.add("hidden");
+      vHome.classList.remove("hidden");
+      document.title = "aispeedrun.ai — the leaderboard for learned speedruns";
+      arm();
+    }
+  }
+  addEventListener("hashchange", route);
+  route();
+
+  /* ---------- gold embers ---------- */
   if (!reduced) {
     var cv = document.getElementById("embers");
     var cx = cv.getContext("2d");
     var W, H, P = [];
     function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
     size(); addEventListener("resize", size);
-    var N = Math.min(52, Math.floor(W / 26));
+    var N = Math.min(52, Math.floor(innerWidth / 26));
     function spawn(p, first) {
       p.x = Math.random() * W;
       p.y = first ? Math.random() * H : H + 8;
@@ -449,13 +553,13 @@
       return p;
     }
     for (var j = 0; j < N; j++) P.push(spawn({}, true));
-    function tick() {
+    (function tick() {
       cx.clearRect(0, 0, W, H);
       var light = root.getAttribute("data-theme") === "light";
       var col = light ? "168,117,8" : "242,180,50";
       var dampen = light ? 0.45 : 1;
-      for (var k2 = 0; k2 < P.length; k2++) {
-        var p = P[k2];
+      for (var k = 0; k < P.length; k++) {
+        var p = P[k];
         p.y -= p.v;
         p.phase += 0.012;
         var x = p.x + Math.sin(p.phase) * 14 * p.sway;
@@ -466,8 +570,7 @@
         cx.fill();
       }
       requestAnimationFrame(tick);
-    }
-    tick();
+    })();
   }
 })();
 </script>
