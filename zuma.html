@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuma's Revenge — aispeedrun.ai</title>
+<meta name="description" content="Zuma's Revenge on aispeedrun.ai — 214 individual-level boards, the human ladder mapped, every AI seat open. First challenger (AlphaZuma) in training.">
+<meta name="theme-color" content="#0a0c10">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --panel: #11141b;
+    --panel2: #0d1017;
+    --line: #1e2330;
+    --text: #d7dce6;
+    --dim: #78819b;
+    --gold: #f2b432;
+    --gold-hot: #ffd970;
+    --gold-line: rgba(242, 180, 50, .35);
+    --gold-glow: rgba(242, 180, 50, .30);
+    --grid: rgba(242, 180, 50, .045);
+    --chip-planned: #2a3040;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --panel2: #f0f2f7;
+    --line: #e2e5ee;
+    --text: #1b202c;
+    --dim: #5d6579;
+    --gold: #a87508;
+    --gold-hot: #c98f10;
+    --gold-line: rgba(168, 117, 8, .35);
+    --gold-glow: rgba(168, 117, 8, .15);
+    --grid: rgba(20, 30, 60, .05);
+    --chip-planned: #e7eaf2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background .25s ease, color .25s ease;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -3;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 120% 70% at 50% 0%, black 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 120% 70% at 50% 0%, black 0%, transparent 75%);
+  }
+  body::after {
+    content: "";
+    position: fixed; top: -220px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 420px; z-index: -2;
+    background: radial-gradient(ellipse at center, var(--gold-glow), transparent 65%);
+    opacity: .55; pointer-events: none;
+  }
+  #embers { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+  main { flex: 1; width: 100%; max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  .backlink {
+    display: inline-block; margin: 40px 0 0; font-family: var(--mono); font-size: 13px;
+    color: var(--dim); text-decoration: none; border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px;
+    transition: color .2s, border-color .2s, transform .2s;
+  }
+  .backlink:hover { color: var(--gold); border-color: var(--gold-line); transform: translateX(-3px); }
+  .cathead { padding: 26px 0 6px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cathead h2 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -.02em; }
+  .glyph { margin-right: 7px; }
+  .catmeta { color: var(--dim); font-size: 14.5px; max-width: 44em; margin-top: 2px; }
+  .catmeta a, .status a, .acenote a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
+  .catmeta a:hover, .status a:hover, .acenote a:hover { border-bottom-color: var(--gold); }
+  .chip { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.training { color: var(--gold); border: 1px solid var(--gold-line); background: rgba(242,180,50,.09); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 12px var(--gold-glow); } }
+
+  .clock {
+    margin: 30px 0 8px; font-family: var(--mono);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel), var(--panel2));
+    border-radius: 10px; padding: 22px 26px;
+    display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: baseline;
+    position: relative; overflow: hidden;
+  }
+  .clock::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 90px;
+    background: linear-gradient(90deg, transparent, var(--gold-glow), transparent);
+    opacity: .18; animation: sweep 5.5s linear infinite;
+  }
+  @keyframes sweep { from { left: -120px; } to { left: 110%; } }
+  .clock .t {
+    font-size: clamp(28px, 5vw, 44px); font-weight: 700; color: var(--gold);
+    letter-spacing: .06em; text-shadow: 0 0 22px var(--gold-glow);
+    font-variant-numeric: tabular-nums;
+  }
+  .clock .label { color: var(--dim); font-size: 13px; }
+  .clock .label a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
+  .clock .label a:hover { border-bottom-color: var(--gold); }
+
+  .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0 8px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px;
+    background: linear-gradient(180deg, var(--panel), var(--panel2));
+  }
+  .stat .k { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+  .stat .v { font-family: var(--mono); font-size: 17px; color: var(--gold); margin-top: 3px; font-weight: 600; }
+
+  .sect {
+    font-family: var(--mono); font-size: 13px; color: var(--dim);
+    letter-spacing: .12em; text-transform: uppercase; margin: 44px 0 14px;
+  }
+  .sect::before { content: "// "; color: var(--gold); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 20px; transition: transform .18s ease, border-color .18s ease; }
+  .card:hover { transform: translateY(-2px); border-color: var(--gold-line); }
+  .card h3 { font-size: 15px; margin-bottom: 8px; font-family: var(--mono); color: var(--gold); font-weight: 600; }
+  .card p { font-size: 14px; color: var(--dim); }
+
+  .board { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .board-scroll { overflow-x: auto; }
+  table.runs { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; min-width: 560px; }
+  table.runs th {
+    text-align: left; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--dim); padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: var(--panel2); font-weight: 600;
+  }
+  table.runs td { padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--text); white-space: nowrap; }
+  table.runs tr:last-child td { border-bottom: none; }
+  table.runs .rank { color: var(--gold); font-weight: 700; }
+  table.runs td a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
+  table.runs td a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .runmeta { color: var(--dim); }
+  .ace { color: var(--dim); }
+  .fn { color: var(--gold); text-decoration: none; margin-left: 2px; border: none !important; }
+  tr.empty td { color: var(--dim); }
+  .norec { font-style: italic; color: var(--dim); }
+  .await {
+    background: linear-gradient(100deg, var(--dim) 30%, var(--gold) 50%, var(--dim) 70%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { 0%, 100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
+
+  .acenote { margin-top: 10px; font-size: 13px; color: var(--dim); font-family: var(--mono); }
+  .acenote::before { content: "* "; color: var(--gold); }
+
+  .status { border-left: 3px solid var(--gold); padding: 4px 0 4px 18px; margin: 44px 0 8px; }
+  .status .k { font-family: var(--mono); font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; }
+  .status p { margin-top: 6px; font-size: 15px; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 64px; padding: 26px 24px;
+    text-align: center; color: var(--dim); font-size: 13px; font-family: var(--mono);
+  }
+  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px dotted var(--dim); }
+  footer a:hover { color: var(--text); }
+  .theme-toggle {
+    position: fixed; top: 18px; right: 18px; z-index: 10;
+    font-family: var(--mono); font-size: 13px; color: var(--dim);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .theme-toggle:hover { color: var(--gold); border-color: var(--gold-line); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clock::after, .chip.training, .await { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    #embers { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐ theme</button>
+
+<main>
+  <a class="backlink" href="./">← all categories</a>
+
+  <div class="cathead">
+    <h2><span class="glyph">🐸</span>Zuma's Revenge</h2>
+    <span class="chip training">CATEGORY IN PREPARATION</span>
+  </div>
+  <p class="catmeta">Category in preparation — first challenger
+  (<strong>AlphaZuma</strong>) in training. The human ladder is already mapped
+  below: 214 individual-level boards pulled from the
+  <a href="https://www.speedrun.com/zumas_revenge" target="_blank" rel="noopener">speedrun.com</a>
+  archive, every AI seat still open.</p>
+
+  <div class="clock reveal">
+    <span class="t" id="raceClock">00:00:00</span>
+    <span class="label">≈ the human ceiling (Zuma's Revenge Any%).<br>
+    <a href="https://www.speedrun.com/zumas_revenge/runs/zn5x53vz" target="_blank" rel="noopener">22:18 — Hurts_, verified 2026-01-09</a> · speedrun.com</span>
+  </div>
+
+  <div class="statgrid reveal">
+    <div class="stat"><div class="k">human WR (any%)</div><div class="v">22:18</div></div>
+    <div class="stat"><div class="k">IL boards</div><div class="v">214</div></div>
+    <div class="stat"><div class="k">human IL records</div><div class="v">213 / 214</div></div>
+    <div class="stat"><div class="k">AI records</div><div class="v">0 — all open</div></div>
+  </div>
+
+  <div class="sect reveal">the three baselines</div>
+  <div class="grid">
+    <div class="card reveal">
+      <h3>1 · official par — ace time</h3>
+      <p>Every level ships with a developer par: the Ace Time. It is the floor
+      an agent must clear before the ladder means anything. Official par times
+      will be verified in-engine before listing (Rule 2) — no number appears
+      on this board that a deterministic re-run hasn't produced.</p>
+    </div>
+    <div class="card reveal">
+      <h3>2 · human world record</h3>
+      <p>The ladder as humans built it — 213 of 214 boards hold a
+      verified human record on speedrun.com. Each one is linked at the source.
+      Boards nobody has claimed yet say so, honestly: this site does not invent
+      baselines.</p>
+    </div>
+    <div class="card reveal">
+      <h3>3 · TAS ceiling</h3>
+      <p>Above the human ladder sits the frame-perfect bound. No verified
+      tool-assisted ceiling has been established for this game yet — that line
+      will be drawn when one exists, not before. Learned agents race the space
+      between records and the ceiling.</p>
+    </div>
+  </div>
+
+    <div class="sect reveal">adventure · 67 boards · 67 human records</div>
+    <div class="board reveal">
+      <div class="board-scroll">
+        <table class="runs">
+          <thead>
+            <tr><th>#</th><th>level</th><th>ace time<a class="fn" href="#ace-note">*</a></th><th>human record</th><th>ai record</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>Adv 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2nwn17y" target="_blank" rel="noopener">0:06</a> <span class="runmeta">· UfahTrainer8 · 2025-03-06</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">2</td><td>Adv 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zpd01drz" target="_blank" rel="noopener">0:12</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">3</td><td>Adv 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgepd6ey" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· LookingForDreams · 2023-06-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">4</td><td>Adv 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5prp15m" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· LookingForDreams · 2023-06-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">5</td><td>Adv 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4oo422z" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· Hurts_ · 2023-07-14</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">6</td><td>Adv 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yd13e6xy" target="_blank" rel="noopener">0:18</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">7</td><td>Adv 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m7xp7g9y" target="_blank" rel="noopener">0:16</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">8</td><td>Adv 8</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx0336gz" target="_blank" rel="noopener">0:08</a> <span class="runmeta">· WYL071018 · 2025-07-12</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">9</td><td>Adv 9</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8vnel1z" target="_blank" rel="noopener">0:30</a> <span class="runmeta">· Leshik_Doshik · 2021-03-23</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">10</td><td>Adv 10</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yv25oe6m" target="_blank" rel="noopener">0:25</a> <span class="runmeta">· Leshik_Doshik · 2021-03-23</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">11</td><td>Adv boss 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4l08vqz" target="_blank" rel="noopener">0:09</a> <span class="runmeta">· Shurik0205 · 2024-10-26</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">12</td><td>Adv 11</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m7wkw79z" target="_blank" rel="noopener">0:13</a> <span class="runmeta">· justcater · 2022-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">13</td><td>Adv 12</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4gp2pdy" target="_blank" rel="noopener">0:24</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">14</td><td>Adv 13</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yvk44w6m" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· Lawrxn · 2026-06-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">15</td><td>Adv 14</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8x9e2wm" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">16</td><td>Adv 15</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5xplojy" target="_blank" rel="noopener">0:09</a> <span class="runmeta">· LookingForDreams · 2022-09-22</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">17</td><td>Adv 16</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6okd36y" target="_blank" rel="noopener">0:36</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">18</td><td>Adv 17</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y805d3dm" target="_blank" rel="noopener">0:41</a> <span class="runmeta">· Zanum · 2023-04-18</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">19</td><td>Adv 18</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydwjw6wm" target="_blank" rel="noopener">0:37</a> <span class="runmeta">· Leshik_Doshik · 2022-02-03</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">20</td><td>Adv 19</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znjd1w7m" target="_blank" rel="noopener">0:33</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">21</td><td>Adv 20</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y9l8l5vy" target="_blank" rel="noopener">0:54</a> <span class="runmeta">· Leshik_Doshik · 2022-02-03</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">22</td><td>Adv boss 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zxnpj75m" target="_blank" rel="noopener">0:27</a> <span class="runmeta">· alm0ndmilk_ · 2023-04-02</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">23</td><td>Adv 21</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z1qwrd7y" target="_blank" rel="noopener">0:47</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">24</td><td>Adv 22</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/meer71qm" target="_blank" rel="noopener">0:44</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">25</td><td>Adv 23</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yol1787y" target="_blank" rel="noopener">1:14</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">26</td><td>Adv 24</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx611nez" target="_blank" rel="noopener">0:45</a> <span class="runmeta">· Leshik_Doshik · 2021-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">27</td><td>Adv 25</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zqex001z" target="_blank" rel="noopener">0:58</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">28</td><td>Adv 26</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4x37eqz" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">29</td><td>Adv 27</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6oknn0y" target="_blank" rel="noopener">1:25</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">30</td><td>Adv 28</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zp3jewvm" target="_blank" rel="noopener">1:00</a> <span class="runmeta">· Leshik_Doshik · 2021-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">31</td><td>Adv 29</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znjd77vm" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">32</td><td>Adv 30</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yl14rv2m" target="_blank" rel="noopener">0:48</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">33</td><td>Adv boss 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydlrlexz" target="_blank" rel="noopener">0:17</a> <span class="runmeta">· ZumaPerson982 · 2024-08-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">34</td><td>Adv 31</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yod2631m" target="_blank" rel="noopener">0:21</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">35</td><td>Adv 32</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yol1rr5y" target="_blank" rel="noopener">1:14</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">36</td><td>Adv 33</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zpg722vz" target="_blank" rel="noopener">0:45</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">37</td><td>Adv 34</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y964llry" target="_blank" rel="noopener">0:57</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">38</td><td>Adv 35</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mro3678m" target="_blank" rel="noopener">1:39</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">39</td><td>Adv 36</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5e9v2jz" target="_blank" rel="noopener">1:15</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">40</td><td>Adv 37</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4gp8q2y" target="_blank" rel="noopener">1:06</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">41</td><td>Adv 38</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2jl0p7z" target="_blank" rel="noopener">1:35</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">42</td><td>Adv 39</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6okn00y" target="_blank" rel="noopener">1:44</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">43</td><td>Adv 40</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2jl0pjz" target="_blank" rel="noopener">0:53</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">44</td><td>Adv boss 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y805j8wm" target="_blank" rel="noopener">1:44</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">45</td><td>Adv 41</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yv8wqrxm" target="_blank" rel="noopener">0:44</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">46</td><td>Adv 42</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/meerj3qm" target="_blank" rel="noopener">0:44</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">47</td><td>Adv 43</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z1qw2gjy" target="_blank" rel="noopener">0:57</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">48</td><td>Adv 44</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zxnel8gm" target="_blank" rel="noopener">2:00</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">49</td><td>Adv 45</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4gp8xqy" target="_blank" rel="noopener">1:27</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">50</td><td>Adv 46</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2jl0ejz" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">51</td><td>Adv 47</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z0nvoljm" target="_blank" rel="noopener">0:42</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">52</td><td>Adv 48</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mell5q3z" target="_blank" rel="noopener">0:16</a> <span class="runmeta">· Hurts_ · 2023-07-14</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">53</td><td>Adv 49</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znjd7q9m" target="_blank" rel="noopener">1:14</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">54</td><td>Adv 50</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ywvlj62z" target="_blank" rel="noopener">1:35</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">55</td><td>Adv boss 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zpg72gnz" target="_blank" rel="noopener">1:06</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">56</td><td>Adv 51</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydgkwgqy" target="_blank" rel="noopener">1:01</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">57</td><td>Adv 52</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z1qw2qjy" target="_blank" rel="noopener">0:56</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">58</td><td>Adv 53</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mkvjev3y" target="_blank" rel="noopener">1:34</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">59</td><td>Adv 54</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mro36o4m" target="_blank" rel="noopener">2:17</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">60</td><td>Adv 55</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zxnelngm" target="_blank" rel="noopener">1:43</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">61</td><td>Adv 56</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3le6l6m" target="_blank" rel="noopener">1:57</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">62</td><td>Adv 57</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4gp8gqy" target="_blank" rel="noopener">1:10</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">63</td><td>Adv 58</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2jl0jjz" target="_blank" rel="noopener">1:32</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">64</td><td>Adv 59</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3jxq5gz" target="_blank" rel="noopener">0:22</a> <span class="runmeta">· Hurts_ · 2024-09-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">65</td><td>Adv 60</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znjd7j9m" target="_blank" rel="noopener">0:52</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">66</td><td>Adv boss 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m72rw40z" target="_blank" rel="noopener">2:04</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">67</td><td>Adv boss 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zxnelrqm" target="_blank" rel="noopener">0:15</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sect reveal">iron frog · 10 boards · 10 human records</div>
+    <div class="board reveal">
+      <div class="board-scroll">
+        <table class="runs">
+          <thead>
+            <tr><th>#</th><th>level</th><th>ace time<a class="fn" href="#ace-note">*</a></th><th>human record</th><th>ai record</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>Iron Frog 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zqjgvr9m" target="_blank" rel="noopener">0:53</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">2</td><td>Iron Frog 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zqgxrjxm" target="_blank" rel="noopener">1:39</a> <span class="runmeta">· Leshik_Doshik · 2021-04-06</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">3</td><td>Iron Frog 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yl6oe3xy" target="_blank" rel="noopener">2:00</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">4</td><td>Iron Frog 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3np4kgy" target="_blank" rel="noopener">1:10</a> <span class="runmeta">· Leshik_Doshik · 2021-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">5</td><td>Iron Frog 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yon9rv5z" target="_blank" rel="noopener">1:18</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">6</td><td>Iron Frog 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m72xon0z" target="_blank" rel="noopener">0:22</a> <span class="runmeta">· LookingForDreams · 2023-02-07</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">7</td><td>Iron Frog 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydj9w8xy" target="_blank" rel="noopener">2:01</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">8</td><td>Iron Frog 8</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mk07e4lz" target="_blank" rel="noopener">1:53</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">9</td><td>Iron Frog 9</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yo9q6d1y" target="_blank" rel="noopener">1:16</a> <span class="runmeta">· Leshik_Doshik · 2021-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">10</td><td>Iron Frog 10</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx36lvkz" target="_blank" rel="noopener">2:05</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sect reveal">heroic frog · 67 boards · 66 human records</div>
+    <div class="board reveal">
+      <div class="board-scroll">
+        <table class="runs">
+          <thead>
+            <tr><th>#</th><th>level</th><th>ace time<a class="fn" href="#ace-note">*</a></th><th>human record</th><th>ai record</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>Heroic Frog 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mkp206vy" target="_blank" rel="noopener">0:14</a> <span class="runmeta">· Unxor2 · 2024-03-02</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">2</td><td>Heroic Frog 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yl1okqkm" target="_blank" rel="noopener">0:17</a> <span class="runmeta">· LookingForDreams · 2022-08-20</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">3</td><td>Heroic Frog 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mkvj19vy" target="_blank" rel="noopener">1:13</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">4</td><td>Heroic Frog 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mro3x82m" target="_blank" rel="noopener">1:04</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">5</td><td>Heroic Frog 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zxnex4qm" target="_blank" rel="noopener">1:16</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">6</td><td>Heroic Frog 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx6rkd8z" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· Leshik_Doshik · 2021-03-29</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">7</td><td>Heroic Frog 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2jlwq6z" target="_blank" rel="noopener">1:16</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">8</td><td>Heroic Frog 8</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6okw51y" target="_blank" rel="noopener">1:30</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">9</td><td>Heroic Frog 9</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znjd638m" target="_blank" rel="noopener">1:39</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">10</td><td>Heroic Frog 10</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj8nr63m" target="_blank" rel="noopener">1:25</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">11</td><td>Heroic Frog boss 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z50473ey" target="_blank" rel="noopener">0:24</a> <span class="runmeta">· Leshik_Doshik · 2021-03-29</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">12</td><td>Heroic Frog 11</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ylng2vkz" target="_blank" rel="noopener">1:02</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">13</td><td>Heroic Frog 12</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydgkp0wy" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">14</td><td>Heroic Frog 13</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y964g1vy" target="_blank" rel="noopener">1:14</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">15</td><td>Heroic Frog 14</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mk09k2xz" target="_blank" rel="noopener">2:17</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">16</td><td>Heroic Frog 15</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydje210y" target="_blank" rel="noopener">1:34</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">17</td><td>Heroic Frog 16</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mk05qd5z" target="_blank" rel="noopener">1:13</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">18</td><td>Heroic Frog 17</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mrln2r7m" target="_blank" rel="noopener">1:52</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">19</td><td>Heroic Frog 18</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5pdkxem" target="_blank" rel="noopener">2:10</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">20</td><td>Heroic Frog 19</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3q7kxqy" target="_blank" rel="noopener">2:23</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">21</td><td>Heroic Frog 20</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4o7kxkz" target="_blank" rel="noopener">2:06</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">22</td><td>Heroic Frog boss 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj1792oy" target="_blank" rel="noopener">0:22</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">23</td><td>Heroic Frog 21</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yodrg95m" target="_blank" rel="noopener">0:17</a> <span class="runmeta">· LookingForDreams · 2022-09-03</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">24</td><td>Heroic Frog 22</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y86ekxnm" target="_blank" rel="noopener">2:14</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">25</td><td>Heroic Frog 23</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yvpov0ey" target="_blank" rel="noopener">2:13</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">26</td><td>Heroic Frog 24</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ywrkn69m" target="_blank" rel="noopener">1:20</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">27</td><td>Heroic Frog 25</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj25wdnm" target="_blank" rel="noopener">1:29</a> <span class="runmeta">· Zanum · 2023-03-16</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">28</td><td>Heroic Frog 26</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj2v187m" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">29</td><td>Heroic Frog 27</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yl6won2y" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">30</td><td>Heroic Frog 28</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zge0x20y" target="_blank" rel="noopener">2:00</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">31</td><td>Heroic Frog 29</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yong9l1z" target="_blank" rel="noopener">3:24</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">32</td><td>Heroic Frog 30</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydjx9jqy" target="_blank" rel="noopener">2:09</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">33</td><td>Heroic Frog boss 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8w63pwy" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· ZumaPerson982 · 2024-05-01</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">34</td><td>Heroic Frog 31</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m30q564m" target="_blank" rel="noopener">1:21</a> <span class="runmeta">· ZumaPerson982 · 2024-05-02</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">35</td><td>Heroic Frog 32</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mk0n703z" target="_blank" rel="noopener">1:17</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">36</td><td>Heroic Frog 33</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m704805y" target="_blank" rel="noopener">1:56</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">37</td><td>Heroic Frog 34</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx3r63gz" target="_blank" rel="noopener">2:00</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">38</td><td>Heroic Frog 35</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3q4nq6y" target="_blank" rel="noopener">1:35</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">39</td><td>Heroic Frog 36</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2g4vgjz" target="_blank" rel="noopener">2:40</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">40</td><td>Heroic Frog 37</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ywr70r2m" target="_blank" rel="noopener">2:49</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">41</td><td>Heroic Frog 38</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mkvjk5ly" target="_blank" rel="noopener">2:34</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">42</td><td>Heroic Frog 39</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mro37n8m" target="_blank" rel="noopener">1:47</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">43</td><td>Heroic Frog 40</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5e92djz" target="_blank" rel="noopener">1:48</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr class="empty"><td class="rank">44</td><td>Heroic Frog boss 4</td><td class="ace">—</td><td><span class="norec">no human record yet</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">45</td><td>Heroic Frog 41</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3le37gm" target="_blank" rel="noopener">1:21</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">46</td><td>Heroic Frog 42</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zqex7v1z" target="_blank" rel="noopener">2:02</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">47</td><td>Heroic Frog 43</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z187w97y" target="_blank" rel="noopener">1:16</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">48</td><td>Heroic Frog 44</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m78vrn4z" target="_blank" rel="noopener">1:19</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">49</td><td>Heroic Frog 45</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx65eqez" target="_blank" rel="noopener">1:46</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">50</td><td>Heroic Frog 46</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y420pl3m" target="_blank" rel="noopener">1:19</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">51</td><td>Heroic Frog 47</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y668ke6y" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">52</td><td>Heroic Frog 48</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yong90jz" target="_blank" rel="noopener">2:25</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">53</td><td>Heroic Frog 49</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydjx9n0y" target="_blank" rel="noopener">1:41</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">54</td><td>Heroic Frog 50</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zno5dx7y" target="_blank" rel="noopener">1:22</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">55</td><td>Heroic Frog boss 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/me9prg0z" target="_blank" rel="noopener">0:58</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">56</td><td>Heroic Frog 51</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6246ejz" target="_blank" rel="noopener">1:25</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">57</td><td>Heroic Frog 52</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y420v9km" target="_blank" rel="noopener">1:51</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">58</td><td>Heroic Frog 53</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj2v19nm" target="_blank" rel="noopener">1:07</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">59</td><td>Heroic Frog 54</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yo9584jy" target="_blank" rel="noopener">1:20</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">60</td><td>Heroic Frog 55</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mk7rx45y" target="_blank" rel="noopener">1:05</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">61</td><td>Heroic Frog 56</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z06k2e8z" target="_blank" rel="noopener">1:18</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">62</td><td>Heroic Frog 57</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y98qnpnz" target="_blank" rel="noopener">2:16</a> <span class="runmeta">· Zanum · 2023-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">63</td><td>Heroic Frog 58</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y9nwg2nz" target="_blank" rel="noopener">2:20</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">64</td><td>Heroic Frog 59</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2vk5x7z" target="_blank" rel="noopener">0:30</a> <span class="runmeta">· 433N · 2021-03-03</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">65</td><td>Heroic Frog 60</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6688kjy" target="_blank" rel="noopener">1:57</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">66</td><td>Heroic Frog boss 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx655e8z" target="_blank" rel="noopener">3:23</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">67</td><td>Heroic Frog boss 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4200pkm" target="_blank" rel="noopener">1:22</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sect reveal">challenge · 70 boards · 70 human records</div>
+    <div class="board reveal">
+      <div class="board-scroll">
+        <table class="runs">
+          <thead>
+            <tr><th>#</th><th>level</th><th>ace time<a class="fn" href="#ace-note">*</a></th><th>human record</th><th>ai record</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>Challenge 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3wr5qwy" target="_blank" rel="noopener">0:51</a> <span class="runmeta">· Leshik_Doshik · 2025-01-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">2</td><td>Challenge 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zglwjl0m" target="_blank" rel="noopener">0:55</a> <span class="runmeta">· Leshik_Doshik · 2024-03-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">3</td><td>Challenge 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ywv1o8pz" target="_blank" rel="noopener">1:10</a> <span class="runmeta">· NotNonlokill · 2022-12-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">4</td><td>Challenge 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yln9pqnz" target="_blank" rel="noopener">1:09</a> <span class="runmeta">· NotNonlokill · 2022-12-07</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">5</td><td>Challenge 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y80qnxdm" target="_blank" rel="noopener">1:15</a> <span class="runmeta">· NotNonlokill · 2022-12-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">6</td><td>Challenge 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yle1e7rz" target="_blank" rel="noopener">1:22</a> <span class="runmeta">· Leshik_Doshik · 2022-01-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">7</td><td>Challenge 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mee07e0m" target="_blank" rel="noopener">1:16</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">8</td><td>Challenge 8</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yolo7l0y" target="_blank" rel="noopener">1:18</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">9</td><td>Challenge 9</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgxlvxjm" target="_blank" rel="noopener">1:07</a> <span class="runmeta">· Leshik_Doshik · 2021-03-07</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">10</td><td>Challenge 10</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mkvqgvxy" target="_blank" rel="noopener">1:30</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">11</td><td>Challenge 11</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m723d24z" target="_blank" rel="noopener">1:14</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">12</td><td>Challenge 12</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mro21ogm" target="_blank" rel="noopener">1:18</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">13</td><td>Challenge 13</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m78nxkwz" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Leshik_Doshik · 2021-03-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">14</td><td>Challenge 14</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m3njqlgy" target="_blank" rel="noopener">1:40</a> <span class="runmeta">· Leshik_Doshik · 2021-03-12</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">15</td><td>Challenge 15</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydn5jqjm" target="_blank" rel="noopener">1:02</a> <span class="runmeta">· Leshik_Doshik · 2024-03-10</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">16</td><td>Challenge 16</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6nxndpz" target="_blank" rel="noopener">0:52</a> <span class="runmeta">· Leshik_Doshik · 2022-01-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">17</td><td>Challenge 17</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zn7q713m" target="_blank" rel="noopener">1:15</a> <span class="runmeta">· Leshik_Doshik · 2022-01-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">18</td><td>Challenge 18</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z0nxrjom" target="_blank" rel="noopener">1:28</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">19</td><td>Challenge 19</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y80kd6xm" target="_blank" rel="noopener">1:30</a> <span class="runmeta">· zazuza · 2023-02-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">20</td><td>Challenge 20</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y9ne362z" target="_blank" rel="noopener">1:24</a> <span class="runmeta">· Leshik_Doshik · 2021-03-19</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">21</td><td>Challenge 21</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8vpeexz" target="_blank" rel="noopener">1:29</a> <span class="runmeta">· Leshik_Doshik · 2021-03-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">22</td><td>Challenge 22</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ywjdx2pz" target="_blank" rel="noopener">1:33</a> <span class="runmeta">· Leshik_Doshik · 2021-12-30</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">23</td><td>Challenge 23</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mk523k1m" target="_blank" rel="noopener">1:30</a> <span class="runmeta">· Leshik_Doshik · 2021-08-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">24</td><td>Challenge 24</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z06k8l9z" target="_blank" rel="noopener">1:28</a> <span class="runmeta">· Leshik_Doshik · 2021-03-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">25</td><td>Challenge 25</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yv2l844m" target="_blank" rel="noopener">1:27</a> <span class="runmeta">· Leshik_Doshik · 2021-03-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">26</td><td>Challenge 26</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yle16dnz" target="_blank" rel="noopener">1:33</a> <span class="runmeta">· Leshik_Doshik · 2022-01-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">27</td><td>Challenge 27</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zno2309y" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Leshik_Doshik · 2021-03-07</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">28</td><td>Challenge 28</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5v5j65m" target="_blank" rel="noopener">1:42</a> <span class="runmeta">· Leshik_Doshik · 2021-11-30</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">29</td><td>Challenge 29</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yw05lg3m" target="_blank" rel="noopener">1:38</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">30</td><td>Challenge 30</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yv2l74em" target="_blank" rel="noopener">1:23</a> <span class="runmeta">· Leshik_Doshik · 2021-03-09</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">31</td><td>Challenge 31</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx6xo1qz" target="_blank" rel="noopener">1:32</a> <span class="runmeta">· Leshik_Doshik · 2021-03-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">32</td><td>Challenge 32</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/me92j29z" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Leshik_Doshik · 2021-03-19</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">33</td><td>Challenge 33</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6nxknqz" target="_blank" rel="noopener">1:21</a> <span class="runmeta">· Leshik_Doshik · 2022-01-27</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">34</td><td>Challenge 34</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2vwgj7z" target="_blank" rel="noopener">1:53</a> <span class="runmeta">· Leshik_Doshik · 2021-03-12</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">35</td><td>Challenge 35</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mrn4w48y" target="_blank" rel="noopener">1:41</a> <span class="runmeta">· Leshik_Doshik · 2021-08-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">36</td><td>Challenge 36</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ylodl9ky" target="_blank" rel="noopener">1:38</a> <span class="runmeta">· Leshik_Doshik · 2021-03-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">37</td><td>Challenge 37</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx6jlx8z" target="_blank" rel="noopener">1:29</a> <span class="runmeta">· Leshik_Doshik · 2021-03-15</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">38</td><td>Challenge 38</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znoxvjvy" target="_blank" rel="noopener">1:37</a> <span class="runmeta">· Leshik_Doshik · 2021-03-12</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">39</td><td>Challenge 39</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ylodn9ky" target="_blank" rel="noopener">1:41</a> <span class="runmeta">· Leshik_Doshik · 2021-03-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">40</td><td>Challenge 40</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yor3xe7y" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· Leshik_Doshik · 2021-12-30</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">41</td><td>Challenge 41</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgxlvr0m" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· Leshik_Doshik · 2021-03-07</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">42</td><td>Challenge 42</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zqgp0e9m" target="_blank" rel="noopener">1:45</a> <span class="runmeta">· Leshik_Doshik · 2021-03-19</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">43</td><td>Challenge 43</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m36x39qm" target="_blank" rel="noopener">1:24</a> <span class="runmeta">· Leshik_Doshik · 2022-01-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">44</td><td>Challenge 44</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj192e7y" target="_blank" rel="noopener">1:42</a> <span class="runmeta">· Leshik_Doshik · 2021-03-12</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">45</td><td>Challenge 45</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yorde80y" target="_blank" rel="noopener">1:26</a> <span class="runmeta">· Leshik_Doshik · 2022-01-26</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">46</td><td>Challenge 46</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ylo5gdny" target="_blank" rel="noopener">1:44</a> <span class="runmeta">· Leshik_Doshik · 2021-03-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">47</td><td>Challenge 47</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj1oqjny" target="_blank" rel="noopener">1:37</a> <span class="runmeta">· Leshik_Doshik · 2021-03-09</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">48</td><td>Challenge 48</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx6qdngz" target="_blank" rel="noopener">1:41</a> <span class="runmeta">· Leshik_Doshik · 2021-03-07</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">49</td><td>Challenge 49</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zqvrw7xm" target="_blank" rel="noopener">1:30</a> <span class="runmeta">· Leshik_Doshik · 2021-08-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">50</td><td>Challenge 50</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z18645ry" target="_blank" rel="noopener">1:28</a> <span class="runmeta">· Leshik_Doshik · 2021-03-21</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">51</td><td>Challenge 51</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgxoej0m" target="_blank" rel="noopener">1:37</a> <span class="runmeta">· Leshik_Doshik · 2021-03-12</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">52</td><td>Challenge 52</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m78l4gwz" target="_blank" rel="noopener">1:54</a> <span class="runmeta">· Leshik_Doshik · 2021-03-21</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">53</td><td>Challenge 53</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z1xj5g9m" target="_blank" rel="noopener">1:31</a> <span class="runmeta">· Leshik_Doshik · 2021-08-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">54</td><td>Challenge 54</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zp36gq8m" target="_blank" rel="noopener">1:56</a> <span class="runmeta">· Leshik_Doshik · 2021-03-08</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">55</td><td>Challenge 55</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yj1r8ngy" target="_blank" rel="noopener">1:34</a> <span class="runmeta">· Leshik_Doshik · 2021-03-27</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">56</td><td>Challenge 56</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgx124dm" target="_blank" rel="noopener">1:44</a> <span class="runmeta">· Leshik_Doshik · 2021-03-27</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">57</td><td>Challenge 57</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zn1vjv7m" target="_blank" rel="noopener">1:44</a> <span class="runmeta">· Leshik_Doshik · 2021-06-10</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">58</td><td>Challenge 58</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m7wxlj4z" target="_blank" rel="noopener">1:42</a> <span class="runmeta">· Leshik_Doshik · 2022-01-26</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">59</td><td>Challenge 59</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z06q7g4z" target="_blank" rel="noopener">1:52</a> <span class="runmeta">· Leshik_Doshik · 2021-03-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">60</td><td>Challenge 60</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z50wvwgy" target="_blank" rel="noopener">1:52</a> <span class="runmeta">· Leshik_Doshik · 2021-03-19</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">61</td><td>Challenge 61</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8jkg4xz" target="_blank" rel="noopener">1:37</a> <span class="runmeta">· Leshik_Doshik · 2022-02-10</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">62</td><td>Challenge 62</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/mr6rdwgm" target="_blank" rel="noopener">1:41</a> <span class="runmeta">· Leshik_Doshik · 2022-01-26</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">63</td><td>Challenge 63</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y472v22y" target="_blank" rel="noopener">1:50</a> <span class="runmeta">· Leshik_Doshik · 2021-08-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">64</td><td>Challenge 64</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zp3o8gnm" target="_blank" rel="noopener">1:52</a> <span class="runmeta">· Leshik_Doshik · 2021-03-19</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">65</td><td>Challenge 65</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y696w60y" target="_blank" rel="noopener">1:51</a> <span class="runmeta">· Leshik_Doshik · 2021-08-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">66</td><td>Challenge 66</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/me90j28z" target="_blank" rel="noopener">1:54</a> <span class="runmeta">· Leshik_Doshik · 2021-03-04</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">67</td><td>Challenge 67</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y9lx8jey" target="_blank" rel="noopener">1:33</a> <span class="runmeta">· Leshik_Doshik · 2022-01-25</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">68</td><td>Challenge 68</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y66v70jy" target="_blank" rel="noopener">1:03</a> <span class="runmeta">· Leshik_Doshik · 2021-03-06</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">69</td><td>Challenge 69</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m78l725z" target="_blank" rel="noopener">1:41</a> <span class="runmeta">· Leshik_Doshik · 2021-03-19</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">70</td><td>Challenge 70</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z50kg7ey" target="_blank" rel="noopener">1:51</a> <span class="runmeta">· Leshik_Doshik · 2021-03-05</span></td><td class="await">open</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  <p class="acenote" id="ace-note">ace time — Official par times will be
+  verified in-engine before listing (Rule 2).</p>
+
+  <div class="status reveal">
+    <div class="k">status</div>
+    <p>The AI column is empty on purpose. <strong>AlphaZuma</strong>, the first
+    challenger, is in training; the first verified run — checkpoint hash, seed,
+    replay, re-executed on a pinned engine build — opens the board. Records
+    stand until they fall, and fallen records keep their pages.</p>
+  </div>
+</main>
+
+<footer>
+  data: <a href="https://www.speedrun.com/zumas_revenge" target="_blank" rel="noopener">speedrun.com API</a>
+  · fetched 2026-07-29
+  &nbsp;·&nbsp; <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">github</a>
+  &nbsp;·&nbsp; built by the AlphaDiablo project &nbsp;·&nbsp; © 2026 aispeedrun.ai
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- theme: default DARK, manual toggle with memory ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---------- clock roll-up ---------- */
+  var clock = document.getElementById("raceClock");
+  var TARGET = 1338;
+  function fmt(s) {
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return p(h) + ":" + p(m) + ":" + p(sec);
+  }
+  if (reduced) { clock.textContent = fmt(TARGET); }
+  else {
+    var t0 = null, DUR = 1800;
+    (function roll(ts) {
+      if (ts === undefined) return requestAnimationFrame(roll);
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / DUR);
+      clock.textContent = fmt(TARGET * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(roll);
+    })();
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  /* ---------- gold embers ---------- */
+  if (!reduced) {
+    var cv = document.getElementById("embers");
+    var cx = cv.getContext("2d");
+    var W, H, P = [];
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size(); addEventListener("resize", size);
+    var N = Math.min(52, Math.floor(innerWidth / 26));
+    function spawn(p, first) {
+      p.x = Math.random() * W;
+      p.y = first ? Math.random() * H : H + 8;
+      p.r = 0.8 + Math.random() * 1.5;
+      p.v = 0.18 + Math.random() * 0.42;
+      p.sway = 0.4 + Math.random() * 1.1;
+      p.phase = Math.random() * Math.PI * 2;
+      p.a = 0.10 + Math.random() * 0.32;
+      return p;
+    }
+    for (var j = 0; j < N; j++) P.push(spawn({}, true));
+    (function tick() {
+      cx.clearRect(0, 0, W, H);
+      var light = root.getAttribute("data-theme") === "light";
+      var col = light ? "168,117,8" : "242,180,50";
+      var dampen = light ? 0.45 : 1;
+      for (var k = 0; k < P.length; k++) {
+        var p = P[k];
+        p.y -= p.v;
+        p.phase += 0.012;
+        var x = p.x + Math.sin(p.phase) * 14 * p.sway;
+        if (p.y < -10) spawn(p, false);
+        cx.beginPath();
+        cx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        cx.fillStyle = "rgba(" + col + "," + (p.a * dampen) + ")";
+        cx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
+</body>
+</html>

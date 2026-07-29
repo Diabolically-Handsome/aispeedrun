@@ -294,6 +294,10 @@
       — a deterministic, headless, 13,000× realtime RL environment. The current
       champion fights, loots and descends on its own; the full clear is in
       training. The first verified run opens the board.</p>
+      <p>Second category in preparation: <strong>Zuma's Revenge</strong> —
+      the human ladder is already mapped: 214 individual-level boards pulled
+      from the speedrun.com archive, first challenger (AlphaZuma) in training.
+      <a href="zuma.html">View the category page →</a></p>
     </div>
   </div>
 
@@ -369,6 +373,25 @@
         "<b>Timing</b> — in-game ticks from character creation to Diablo’s death, converted at 20 ticks/s."
       ]
     },
+    zuma: {
+      name: "Zuma's Revenge", glyph: "🐸", status: "prep",
+      chipText: "IN PREPARATION", href: "zuma.html",
+      desc: "The marble shooter with a built-in par — every level ships an " +
+            "official Ace Time. 214 individual-level boards, the human ladder " +
+            "already mapped; the AI column opens with AlphaZuma.",
+      stats: [
+        ["human baseline", "22:18"],
+        ["IL boards", "214"],
+        ["verified AI runs", "0"],
+        ["category", "Any%"]
+      ],
+      human: { time: "22:18", agent: "human WR — Hurts_", note: "reference · verified Jan 2026" },
+      rules: [
+        "<b>Human baseline verified</b> — 22:18 RTA, Any% (speedrun.com, January 2026).",
+        "<b>Full ladder</b> — 214 individual-level boards with linked human records live on the <a href=\"zuma.html\">category page</a>.",
+        "<b>Three baselines</b> — official par (Ace Time) → human world record → TAS ceiling; par times verified in-engine before listing."
+      ]
+    },
     minecraft: {
       name: "Minecraft", glyph: "⛏️", status: "planned", chipText: "PLANNED",
       desc: "The deepest open world ever speedrun. Learned agents already craft " +
@@ -420,7 +443,7 @@
       ]
     }
   };
-  var ORDER = ["diablo1", "minecraft", "mario", "contra"];
+  var ORDER = ["diablo1", "zuma", "minecraft", "mario", "contra"];
 
   /* ---------- theme: default DARK, manual toggle with memory ---------- */
   var saved = null;
@@ -438,10 +461,10 @@
     var c = DATA[id];
     var a = document.createElement("a");
     a.className = "cat reveal" + (c.status === "training" ? " featured" : "");
-    a.href = "#/cat/" + id;
+    a.href = c.href || ("#/cat/" + id);
     a.innerHTML =
       '<div class="head"><h3><span class="glyph">' + c.glyph + '</span>' + c.name + '</h3>' +
-      '<span class="chip ' + (c.status === "training" ? "training" : "planned") + '">' + c.chipText + '</span></div>' +
+      '<span class="chip ' + (c.status === "training" || c.status === "prep" ? "training" : "planned") + '">' + c.chipText + '</span></div>' +
       '<table class="kv">' + c.stats.slice(0, 3).map(function (s) {
         return "<tr><td>" + s[0] + "</td><td>" + s[1] + "</td></tr>";
       }).join("") + "</table>" +
@@ -451,7 +474,7 @@
   });
 
   /* ---------- ticker ---------- */
-  var line = "> tracking 4 categories · 0 verified runs · verification protocol v0.1 · status: pre-launch";
+  var line = "> tracking 5 categories · 0 verified runs · verification protocol v0.1 · status: pre-launch";
   var t = document.getElementById("tickerText");
   if (reduced) { t.textContent = line; }
   else {
