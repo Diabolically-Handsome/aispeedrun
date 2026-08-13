@@ -16,4 +16,11 @@ Three rules, fixed before the first record:
 First category in preparation: **Diablo I**, built on
 [AlphaDiablo / DiabloGym](https://github.com/Diabolically-Handsome/AlphaDiablo).
 
+First published evidence release: **AlphaZuma V1** for *Zuma's Revenge* —
+14 structured-state deterministic-simulator IL runs, each with a blind seed,
+checkpoint and trajectory hash, accepted replay video, and explicit timing
+boundary. The release deliberately makes no original-client RTA world-record
+claim. See [`zuma-alphazuma-v1.html`](zuma-alphazuma-v1.html) and the canonical
+[`records/alphazuma-v1-2026-08-13.json`](records/alphazuma-v1-2026-08-13.json).
+
 Static site, no build step: edit `index.html`, push, done.
