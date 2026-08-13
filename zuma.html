@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zuma's Revenge — aispeedrun.ai</title>
-<meta name="description" content="Zuma's Revenge on aispeedrun.ai — 214 individual-level boards, the human ladder mapped, every AI seat open. First challenger (AlphaZuma) in training.">
+<meta name="description" content="Zuma's Revenge on aispeedrun.ai — 214 individual-level boards and 14 verified AlphaZuma V1 structured-state simulator records with videos and audit evidence.">
 <meta name="theme-color" content="#0a0c10">
 <style>
   :root {
@@ -117,6 +117,17 @@
   .stat .k { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
   .stat .v { font-family: var(--mono); font-size: 17px; color: var(--gold); margin-top: 3px; font-weight: 600; }
 
+  .release {
+    margin: 28px 0 8px; padding: 22px; border: 1px solid var(--gold-line);
+    border-radius: 10px; background: linear-gradient(135deg, rgba(242,180,50,.12), var(--panel));
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+  }
+  .release .k { color: var(--gold); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .release h3 { margin-top: 5px; font-size: 22px; }
+  .release p { margin-top: 6px; color: var(--dim); font-size: 14px; max-width: 48em; }
+  .release a { color: var(--bg); background: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 9px 14px; font: 700 12px var(--mono); text-decoration: none; white-space: nowrap; }
+  .release a:hover { background: var(--gold-hot); border-color: var(--gold-hot); }
+
   .sect {
     font-family: var(--mono); font-size: 13px; color: var(--dim);
     letter-spacing: .12em; text-transform: uppercase; margin: 44px 0 14px;
@@ -143,6 +154,9 @@
   table.runs td a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--gold-line); }
   table.runs td a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   .runmeta { color: var(--dim); }
+  .record { color: var(--gold) !important; }
+  .record a { color: var(--gold) !important; font-weight: 700; }
+  .leadmark { display: inline-block; margin-left: 5px; color: #65dc9b; border: 1px solid rgba(101,220,155,.38); border-radius: 999px; padding: 1px 5px; font-size: 9px; vertical-align: 1px; }
   .ace { color: var(--dim); }
   .fn { color: var(--gold); text-decoration: none; margin-left: 2px; border: none !important; }
   tr.empty td { color: var(--dim); }
@@ -184,6 +198,10 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     #embers { display: none; }
   }
+  @media (max-width: 650px) {
+    .release { grid-template-columns: 1fr; }
+    .release a { justify-self: start; }
+  }
 </style>
 </head>
 <body>
@@ -195,13 +213,13 @@
 
   <div class="cathead">
     <h2><span class="glyph">🐸</span>Zuma's Revenge</h2>
-    <span class="chip training">CATEGORY IN PREPARATION</span>
+    <span class="chip training">V1 RECORDS LIVE</span>
   </div>
-  <p class="catmeta">Category in preparation — first challenger
-  (<strong>AlphaZuma</strong>) in training. The human ladder is already mapped
-  below: 214 individual-level boards pulled from the
+  <p class="catmeta"><strong>AlphaZuma V1</strong> has opened the AI board with
+  14 blind, deterministically re-executed structured-state simulator runs.
+  The 214-board human ladder below is sourced from the
   <a href="https://www.speedrun.com/zumas_revenge" target="_blank" rel="noopener">speedrun.com</a>
-  archive, every AI seat still open.</p>
+  archive. AI and human times use different timing domains; see the release conditions before comparing them.</p>
 
   <div class="clock reveal">
     <span class="t" id="raceClock">00:00:00</span>
@@ -213,7 +231,19 @@
     <div class="stat"><div class="k">human WR (any%)</div><div class="v">22:18</div></div>
     <div class="stat"><div class="k">IL boards</div><div class="v">214</div></div>
     <div class="stat"><div class="k">human IL records</div><div class="v">213 / 214</div></div>
-    <div class="stat"><div class="k">AI records</div><div class="v">0 — all open</div></div>
+    <div class="stat"><div class="k">AI category records</div><div class="v">14 / 214</div></div>
+  </div>
+
+  <div class="release reveal">
+    <div>
+      <div class="k">evidence release 001 · 2026-08-13</div>
+      <h3>AlphaZuma V1 — all 14 runs on video</h3>
+      <p>Checkpoint hashes, blind seeds, native ticks, scores, trajectory hashes,
+      selection rules and human-input constraints are published with every run.
+      Four simulator times are numerically lower than the current human display,
+      but none is presented as an original-client RTA world record.</p>
+    </div>
+    <a href="zuma-alphazuma-v1.html">open release →</a>
   </div>
 
   <div class="sect reveal">the three baselines</div>
@@ -249,25 +279,25 @@
             <tr><th>#</th><th>level</th><th>ace time<a class="fn" href="#ace-note">*</a></th><th>human record</th><th>ai record</th></tr>
           </thead>
           <tbody>
-            <tr><td class="rank">1</td><td>Adv 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2nwn17y" target="_blank" rel="noopener">0:06</a> <span class="runmeta">· UfahTrainer8 · 2025-03-06</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">2</td><td>Adv 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zpd01drz" target="_blank" rel="noopener">0:12</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">3</td><td>Adv 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgepd6ey" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· LookingForDreams · 2023-06-25</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">4</td><td>Adv 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5prp15m" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· LookingForDreams · 2023-06-11</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">1</td><td>Adv 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y2nwn17y" target="_blank" rel="noopener">0:06</a> <span class="runmeta">· UfahTrainer8 · 2025-03-06</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-1">10.99 s</a> <span class="runmeta">· 16/16</span></td></tr>
+            <tr><td class="rank">2</td><td>Adv 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zpd01drz" target="_blank" rel="noopener">0:12</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-2">11.10 s</a><span class="leadmark">NUM*</span> <span class="runmeta">· 14/32</span></td></tr>
+            <tr><td class="rank">3</td><td>Adv 3</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zgepd6ey" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· LookingForDreams · 2023-06-25</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-3">18.37 s</a> <span class="runmeta">· 16/16</span></td></tr>
+            <tr><td class="rank">4</td><td>Adv 4</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5prp15m" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· LookingForDreams · 2023-06-11</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-4">16.97 s</a> <span class="runmeta">· 11/16</span></td></tr>
             <tr><td class="rank">5</td><td>Adv 5</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4oo422z" target="_blank" rel="noopener">0:07</a> <span class="runmeta">· Hurts_ · 2023-07-14</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">6</td><td>Adv 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yd13e6xy" target="_blank" rel="noopener">0:18</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">6</td><td>Adv 6</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yd13e6xy" target="_blank" rel="noopener">0:18</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-6">23.64 s</a> <span class="runmeta">· 16/16</span></td></tr>
             <tr><td class="rank">7</td><td>Adv 7</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m7xp7g9y" target="_blank" rel="noopener">0:16</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">8</td><td>Adv 8</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx0336gz" target="_blank" rel="noopener">0:08</a> <span class="runmeta">· WYL071018 · 2025-07-12</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">9</td><td>Adv 9</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8vnel1z" target="_blank" rel="noopener">0:30</a> <span class="runmeta">· Leshik_Doshik · 2021-03-23</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">10</td><td>Adv 10</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yv25oe6m" target="_blank" rel="noopener">0:25</a> <span class="runmeta">· Leshik_Doshik · 2021-03-23</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">8</td><td>Adv 8</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zx0336gz" target="_blank" rel="noopener">0:08</a> <span class="runmeta">· WYL071018 · 2025-07-12</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-8">23.73 s</a> <span class="runmeta">· 16/16</span></td></tr>
+            <tr><td class="rank">9</td><td>Adv 9</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8vnel1z" target="_blank" rel="noopener">0:30</a> <span class="runmeta">· Leshik_Doshik · 2021-03-23</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-9">42.04 s</a> <span class="runmeta">· 6/16</span></td></tr>
+            <tr><td class="rank">10</td><td>Adv 10</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yv25oe6m" target="_blank" rel="noopener">0:25</a> <span class="runmeta">· Leshik_Doshik · 2021-03-23</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-10">21.35 s</a><span class="leadmark">NUM*</span> <span class="runmeta">· 15/16</span></td></tr>
             <tr><td class="rank">11</td><td>Adv boss 1</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4l08vqz" target="_blank" rel="noopener">0:09</a> <span class="runmeta">· Shurik0205 · 2024-10-26</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">12</td><td>Adv 11</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m7wkw79z" target="_blank" rel="noopener">0:13</a> <span class="runmeta">· justcater · 2022-03-24</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">13</td><td>Adv 12</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4gp2pdy" target="_blank" rel="noopener">0:24</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">12</td><td>Adv 11</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/m7wkw79z" target="_blank" rel="noopener">0:13</a> <span class="runmeta">· justcater · 2022-03-24</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-11">30.90 s</a> <span class="runmeta">· 15/16</span></td></tr>
+            <tr><td class="rank">13</td><td>Adv 12</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y4gp2pdy" target="_blank" rel="noopener">0:24</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-12">23.68 s</a><span class="leadmark">NUM*</span> <span class="runmeta">· 16/16</span></td></tr>
             <tr><td class="rank">14</td><td>Adv 13</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/yvk44w6m" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· Lawrxn · 2026-06-24</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">15</td><td>Adv 14</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8x9e2wm" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">16</td><td>Adv 15</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5xplojy" target="_blank" rel="noopener">0:09</a> <span class="runmeta">· LookingForDreams · 2022-09-22</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">15</td><td>Adv 14</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y8x9e2wm" target="_blank" rel="noopener">0:29</a> <span class="runmeta">· WYL071018 · 2022-07-24</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-14">42.77 s</a> <span class="runmeta">· 13/16</span></td></tr>
+            <tr><td class="rank">16</td><td>Adv 15</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/z5xplojy" target="_blank" rel="noopener">0:09</a> <span class="runmeta">· LookingForDreams · 2022-09-22</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-15">40.14 s</a> <span class="runmeta">· 2/16</span></td></tr>
             <tr><td class="rank">17</td><td>Adv 16</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y6okd36y" target="_blank" rel="noopener">0:36</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">18</td><td>Adv 17</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y805d3dm" target="_blank" rel="noopener">0:41</a> <span class="runmeta">· Zanum · 2023-04-18</span></td><td class="await">open</td></tr>
-            <tr><td class="rank">19</td><td>Adv 18</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydwjw6wm" target="_blank" rel="noopener">0:37</a> <span class="runmeta">· Leshik_Doshik · 2022-02-03</span></td><td class="await">open</td></tr>
+            <tr><td class="rank">18</td><td>Adv 17</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y805d3dm" target="_blank" rel="noopener">0:41</a> <span class="runmeta">· Zanum · 2023-04-18</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-17">24.64 s</a><span class="leadmark">NUM*</span> <span class="runmeta">· 1/16</span></td></tr>
+            <tr><td class="rank">19</td><td>Adv 18</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/ydwjw6wm" target="_blank" rel="noopener">0:37</a> <span class="runmeta">· Leshik_Doshik · 2022-02-03</span></td><td class="record"><a href="zuma-alphazuma-v1.html#adv-18">54.89 s</a> <span class="runmeta">· 8/16</span></td></tr>
             <tr><td class="rank">20</td><td>Adv 19</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/znjd1w7m" target="_blank" rel="noopener">0:33</a> <span class="runmeta">· Zanum · 2023-04-05</span></td><td class="await">open</td></tr>
             <tr><td class="rank">21</td><td>Adv 20</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/y9l8l5vy" target="_blank" rel="noopener">0:54</a> <span class="runmeta">· Leshik_Doshik · 2022-02-03</span></td><td class="await">open</td></tr>
             <tr><td class="rank">22</td><td>Adv boss 2</td><td class="ace">—</td><td><a href="https://www.speedrun.com/zumas_revenge/runs/zxnpj75m" target="_blank" rel="noopener">0:27</a> <span class="runmeta">· alm0ndmilk_ · 2023-04-02</span></td><td class="await">open</td></tr>
@@ -505,22 +535,24 @@
     </div>
 
   <p class="acenote" id="ace-note">ace time — Official par times will be
-  verified in-engine before listing (Rule 2).</p>
+  verified in-engine before listing (Rule 2). NUM* means only that the simulator
+  number is lower than the current human display; the timing domains are not equivalent.</p>
 
   <div class="status reveal">
     <div class="k">status</div>
-    <p>The AI column is empty on purpose. <strong>AlphaZuma</strong>, the first
-    challenger, is in training; the first verified run — checkpoint hash, seed,
-    replay, re-executed on a pinned engine build — opens the board. Records
-    stand until they fall, and fallen records keep their pages.</p>
+    <p><strong>AlphaZuma V1 opened the board on 2026-08-13 with 14 verified
+    structured-state simulator IL runs.</strong> Every listed run has a checkpoint
+    hash, blind seed, trajectory hash and accepted video. Training continues, but
+    this release remains permanently auditable even after faster policies arrive.
+    <a href="zuma-alphazuma-v1.html">Read the full conditions and watch every run →</a></p>
   </div>
 </main>
 
 <footer>
   data: <a href="https://www.speedrun.com/zumas_revenge" target="_blank" rel="noopener">speedrun.com API</a>
-  · fetched 2026-07-29
-  &nbsp;·&nbsp; <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">github</a>
-  &nbsp;·&nbsp; built by the AlphaDiablo project &nbsp;·&nbsp; © 2026 aispeedrun.ai
+  · refreshed 2026-08-13
+  &nbsp;·&nbsp; <a href="https://github.com/Diabolically-Handsome/aispeedrun">github</a>
+  &nbsp;·&nbsp; AlphaZuma evidence release 001 &nbsp;·&nbsp; © 2026 aispeedrun.ai
 </footer>
 
 <script>

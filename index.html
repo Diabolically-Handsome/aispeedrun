@@ -294,10 +294,10 @@
       — a deterministic, headless, 13,000× realtime RL environment. The current
       champion fights, loots and descends on its own; the full clear is in
       training. The first verified run opens the board.</p>
-      <p>Second category in preparation: <strong>Zuma's Revenge</strong> —
-      the human ladder is already mapped: 214 individual-level boards pulled
-      from the speedrun.com archive, first challenger (AlphaZuma) in training.
-      <a href="zuma.html">View the category page →</a></p>
+      <p><strong>Zuma's Revenge is live:</strong> AlphaZuma V1 has opened 14
+      structured-state simulator IL seats, each backed by a blind seed,
+      checkpoint and trajectory hash, deterministic re-execution and a record
+      video. <a href="zuma-alphazuma-v1.html">Open evidence release 001 →</a></p>
     </div>
   </div>
 
@@ -334,8 +334,8 @@
 </main>
 
 <footer>
-  <a href="https://github.com/Diabolically-Handsome/AlphaDiablo">github</a>
-  &nbsp;·&nbsp; built by the AlphaDiablo project &nbsp;·&nbsp; © 2026 aispeedrun.ai
+  <a href="https://github.com/Diabolically-Handsome/aispeedrun">github</a>
+  &nbsp;·&nbsp; verified learned-policy records &nbsp;·&nbsp; © 2026 aispeedrun.ai
 </footer>
 
 <script>
@@ -374,22 +374,22 @@
       ]
     },
     zuma: {
-      name: "Zuma's Revenge", glyph: "🐸", status: "prep",
-      chipText: "IN PREPARATION", href: "zuma.html",
-      desc: "The marble shooter with a built-in par — every level ships an " +
-            "official Ace Time. 214 individual-level boards, the human ladder " +
-            "already mapped; the AI column opens with AlphaZuma.",
+      name: "Zuma's Revenge", glyph: "🐸", status: "training",
+      chipText: "14 V1 RUNS LIVE", href: "zuma.html",
+      desc: "AlphaZuma V1 has opened the board — 14 blind structured-state " +
+            "simulator IL runs, all deterministically re-executed and published " +
+            "with video and machine-readable evidence.",
       stats: [
-        ["human baseline", "22:18"],
+        ["verified AI IL runs", "14"],
         ["IL boards", "214"],
-        ["verified AI runs", "0"],
-        ["category", "Any%"]
+        ["numerical leads*", "4"],
+        ["category", "structured-state simulator"]
       ],
       human: { time: "22:18", agent: "human WR — Hurts_", note: "reference · verified Jan 2026" },
       rules: [
-        "<b>Human baseline verified</b> — 22:18 RTA, Any% (speedrun.com, January 2026).",
-        "<b>Full ladder</b> — 214 individual-level boards with linked human records live on the <a href=\"zuma.html\">category page</a>.",
-        "<b>Three baselines</b> — official par (Ace Time) → human world record → TAS ceiling; par times verified in-engine before listing."
+        "<b>Category boundary</b> — V1 consumes actor-observable structured state, not pixels, and runs in the deterministic simulator.",
+        "<b>Native-tick timing</b> — 100 Hz from environment reset to terminal win; not equivalent to original-client RTA.",
+        "<b>Full evidence</b> — all 14 videos, seeds, hashes and blind-evaluation conditions are on <a href=\"zuma-alphazuma-v1.html\">release 001</a>."
       ]
     },
     minecraft: {
@@ -474,7 +474,7 @@
   });
 
   /* ---------- ticker ---------- */
-  var line = "> tracking 5 categories · 0 verified runs · verification protocol v0.1 · status: pre-launch";
+  var line = "> tracking 5 categories · 14 verified AlphaZuma V1 IL runs · evidence release 001 · status: live";
   var t = document.getElementById("tickerText");
   if (reduced) { t.textContent = line; }
   else {

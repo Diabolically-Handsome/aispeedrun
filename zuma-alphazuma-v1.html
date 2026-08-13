@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlphaZuma V1 — verified structured-state runs | aispeedrun.ai</title>
+  <meta name="description" content="AlphaZuma V1: 14 blind, deterministically re-executed Zuma's Revenge simulator IL runs with videos, seeds, checkpoint hashes and full category conditions.">
+  <style>
+    :root {
+      --bg:#080b0f; --panel:#0e1319; --panel2:#121922; --text:#e9eef5;
+      --dim:#8995a5; --line:#27313d; --gold:#f2b432; --gold2:#ffd66b;
+      --gold-line:rgba(242,180,50,.42); --cyan:#75d9ff; --orange:#ff9d57;
+      --green:#65dc9b; --red:#ff7c79; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    [data-theme="light"] {
+      --bg:#f5f2e9; --panel:#fffdf7; --panel2:#f0ece1; --text:#171a1e;
+      --dim:#626b75; --line:#d6d0c3; --gold:#a66b00; --gold2:#7d5100;
+      --gold-line:rgba(166,107,0,.42); --cyan:#006f99; --orange:#a44200;
+      --green:#087a43; --red:#a92f2b;
+    }
+    * { box-sizing:border-box; }
+    html { color-scheme:dark; scroll-behavior:smooth; }
+    html[data-theme="light"] { color-scheme:light; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.55; }
+    a { color:var(--gold); text-decoration:none; border-bottom:1px solid var(--gold-line); }
+    a:hover { color:var(--gold2); border-bottom-color:var(--gold2); }
+    code { font-family:var(--mono); overflow-wrap:anywhere; }
+    main { width:min(1180px,calc(100% - 32px)); margin:0 auto; padding:34px 0 70px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; font:13px var(--mono); }
+    .theme-toggle { color:var(--dim); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 13px; cursor:pointer; }
+    .hero { margin:54px 0 28px; display:grid; grid-template-columns:1fr auto; gap:28px; align-items:end; }
+    h1 { margin:0; font-size:clamp(38px,7vw,82px); line-height:.94; letter-spacing:-.055em; }
+    h1 span { color:var(--gold); }
+    .eyebrow { color:var(--gold); font:700 12px var(--mono); letter-spacing:.16em; text-transform:uppercase; margin-bottom:14px; }
+    .lede { max-width:780px; color:var(--dim); font-size:clamp(17px,2vw,21px); margin:24px 0 0; }
+    .stamp { border:1px solid var(--gold-line); color:var(--gold); font:700 12px var(--mono); letter-spacing:.12em; padding:12px 16px; transform:rotate(-2deg); white-space:nowrap; }
+    .notice { margin:28px 0; padding:18px 20px; border:1px solid rgba(255,157,87,.42); border-left:4px solid var(--orange); background:rgba(255,157,87,.07); }
+    .notice strong { color:var(--orange); }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:30px 0 54px; }
+    .stat { background:var(--panel); padding:20px; min-height:108px; }
+    .stat .k { color:var(--dim); font:11px var(--mono); letter-spacing:.11em; text-transform:uppercase; }
+    .stat .v { margin-top:8px; font:700 clamp(22px,3vw,34px) var(--mono); color:var(--text); }
+    section { margin:58px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:13px; margin-bottom:20px; }
+    h2 { margin:0; font-size:clamp(25px,4vw,42px); letter-spacing:-.035em; }
+    .section-head p { margin:0; color:var(--dim); max-width:640px; text-align:right; }
+    .contract { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .contract article { background:var(--panel); border:1px solid var(--line); padding:20px; }
+    .contract h3 { margin:0 0 8px; color:var(--gold); font:700 13px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    .contract p { margin:0; color:var(--dim); }
+    .lead-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .lead-card { border:1px solid var(--gold-line); background:linear-gradient(145deg,rgba(242,180,50,.12),var(--panel)); padding:19px; }
+    .lead-card .level { color:var(--dim); font:12px var(--mono); }
+    .lead-card .time { margin:7px 0 4px; color:var(--gold2); font:700 30px var(--mono); }
+    .lead-card .delta { color:var(--green); font:12px var(--mono); }
+    .lead-card p { margin:12px 0 0; color:var(--dim); font-size:13px; }
+    .board { border:1px solid var(--line); background:var(--panel); overflow:hidden; }
+    .board-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:920px; }
+    th,td { text-align:left; padding:12px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--dim); background:var(--panel2); font:11px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    td { font-size:14px; }
+    td.num,td.time { font-family:var(--mono); white-space:nowrap; }
+    tr:last-child td { border-bottom:0; }
+    tr.lead td { background:rgba(101,220,155,.045); }
+    .lead-tag { color:var(--green); font:10px var(--mono); border:1px solid rgba(101,220,155,.35); border-radius:999px; padding:2px 6px; white-space:nowrap; }
+    .sub { color:var(--dim); font:11px var(--mono); }
+    .video-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .run-card { scroll-margin-top:18px; border:1px solid var(--line); background:var(--panel); overflow:hidden; }
+    .run-card:target { outline:2px solid var(--gold); outline-offset:3px; }
+    .run-card video { display:block; width:100%; aspect-ratio:800/736; background:#05070a; object-fit:contain; }
+    .run-body { padding:17px; }
+    .run-head { display:flex; justify-content:space-between; gap:18px; align-items:start; }
+    .run-head h3 { margin:0; font-size:20px; }
+    .run-time { color:var(--gold2); font:700 22px var(--mono); white-space:nowrap; }
+    .run-meta { margin:11px 0 0; color:var(--dim); font:12px var(--mono); line-height:1.7; overflow-wrap:anywhere; }
+    .evidence-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .evidence { border:1px solid var(--line); background:var(--panel); padding:20px; }
+    .evidence h3 { margin:0 0 11px; font-size:18px; }
+    .evidence ul { margin:0; padding-left:19px; color:var(--dim); }
+    .fingerprints { display:grid; gap:8px; margin-top:18px; }
+    .fingerprint { background:var(--panel2); border:1px solid var(--line); padding:11px 13px; font:11px var(--mono); overflow-wrap:anywhere; }
+    .error { border:1px solid var(--red); color:var(--red); padding:18px; }
+    footer { border-top:1px solid var(--line); padding:26px 16px 44px; text-align:center; color:var(--dim); font:12px var(--mono); }
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; }
+      .stamp { justify-self:start; }
+      .stats,.lead-grid { grid-template-columns:repeat(2,1fr); }
+      .video-grid,.evidence-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      main { width:min(100% - 20px,1180px); padding-top:20px; }
+      .hero { margin-top:38px; }
+      .stats,.lead-grid,.contract { grid-template-columns:1fr; }
+      .section-head { align-items:start; flex-direction:column; }
+      .section-head p { text-align:left; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="topline">
+    <div><a href="zuma.html">← Zuma's Revenge board</a> &nbsp;·&nbsp; <a href="./">all categories</a></div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐ theme</button>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">aispeedrun.ai · evidence release 001</div>
+      <h1>AlphaZuma <span>V1</span></h1>
+      <p class="lede">Fourteen individual-level clears from learned policies, selected only from frozen blind evaluations and re-executed deterministically for the videos below.</p>
+    </div>
+    <div class="stamp">VERIFIED · 2026-08-13</div>
+  </header>
+
+  <div class="notice">
+    <strong>Category boundary:</strong> these are structured-state, deterministic-simulator, native-tick records. They are not original-client RTA runs and are not claims against the official Speedrun.com PC leaderboard. Human times are shown only as a cross-domain numerical reference.
+  </div>
+
+  <div class="stats" aria-label="release summary">
+    <div class="stat"><div class="k">verified IL runs</div><div class="v" id="statRuns">14</div></div>
+    <div class="stat"><div class="k">watchable videos</div><div class="v" id="statVideos">14</div></div>
+    <div class="stat"><div class="k">numerical leads*</div><div class="v" id="statLeads">4</div></div>
+    <div class="stat"><div class="k">official-client WR claims</div><div class="v">0</div></div>
+  </div>
+
+  <section id="conditions">
+    <div class="section-head">
+      <h2>Run conditions</h2>
+      <p>The conditions are part of the record, not fine print. Every video repeats the essential category boundary in-frame.</p>
+    </div>
+    <div class="contract">
+      <article><h3>What the policy sees</h3><p>Actor-observable structured state: visible balls and projectiles, visible shooter/global state and level geometry. Tunnel-hidden balls and privileged debug state are excluded. Rendered pixels never enter V1.</p></article>
+      <article><h3>What the policy does</h3><p>Deterministic argmax over wait, fire or swap plus one of 180 aim bins. The policy is an entity 1D CNN with attention and an MLP head.</p></article>
+      <article><h3>Human-level input envelope</h3><p>120 ms reaction delay, 1080°/s maximum aim speed, 18,000°/s² maximum acceleration and a 50 ms minimum button interval.</p></article>
+      <article><h3>How time is measured</h3><p>Native simulator ticks at 100 Hz, starting at environment reset and ending at the terminal win state. This clock does not share the original executable's RTA start/end boundaries.</p></article>
+      <article><h3>How a run was selected</h3><p>For 13 levels: fastest win among 16 unseen paired seeds for each of two frozen checkpoints (512 total attempts across 16 tested levels). Adv 2 used a separately preregistered 11-checkpoint × 32-seed blind matrix.</p></article>
+      <article><h3>How video was accepted</h3><p>Each selected attempt was rerun without rendering and again with rendering. Outcome, tick, score, trajectory hash, decision count and action counts all had to match the frozen blind receipt.</p></article>
+    </div>
+  </section>
+
+  <section id="numerical-leads">
+    <div class="section-head">
+      <h2>Cross-domain numerical leads</h2>
+      <p>*The simulator number is lower than the currently displayed human IL number. This is interesting context, not an official head-to-head record.</p>
+    </div>
+    <div class="lead-grid" id="leadGrid"><p>Loading evidence…</p></div>
+  </section>
+
+  <section id="records">
+    <div class="section-head">
+      <h2>All 14 records</h2>
+      <p>Every row binds a checkpoint hash, blind seed, terminal tick, score, trajectory hash, accepted video and poster.</p>
+    </div>
+    <div class="board"><div class="board-scroll">
+      <table>
+        <thead><tr><th>level</th><th>AI time</th><th>human reference</th><th>blind result</th><th>model</th><th>seed</th><th>evidence</th></tr></thead>
+        <tbody id="recordRows"><tr><td colspan="7">Loading evidence…</td></tr></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <section id="videos">
+    <div class="section-head">
+      <h2>Record videos</h2>
+      <p>Simulator visualizations at 50 fps. Videos use <code>preload="none"</code> so the full gallery does not download until requested.</p>
+    </div>
+    <div class="video-grid" id="videoGrid"><p>Loading videos…</p></div>
+  </section>
+
+  <section id="audit">
+    <div class="section-head">
+      <h2>Audit trail</h2>
+      <p>The public JSON is canonical for the values displayed on this page.</p>
+    </div>
+    <div class="evidence-grid">
+      <article class="evidence">
+        <h3>Morning paired blind</h3>
+        <ul>
+          <li>2 frozen models × 16 levels × 16 paired unseen seeds</li>
+          <li>512 completed attempts; all aggregate validation checks passed</li>
+          <li>13 published fastest winning attempts</li>
+          <li>Aggregate SHA-256: <code>b82e0175…8621c8</code></li>
+        </ul>
+      </article>
+      <article class="evidence">
+        <h3>Independent Adv 2 blind</h3>
+        <ul>
+          <li>11 frozen checkpoints × 32 unseen seeds = 352 attempts</li>
+          <li>11.10 s candidate selected by the preregistered ranking</li>
+          <li>Three additional candidate replays were identical</li>
+          <li>Evaluation SHA-256: <code>8af20964…405e9</code></li>
+        </ul>
+      </article>
+    </div>
+    <div class="fingerprints" id="fingerprints"></div>
+    <p><a href="records/alphazuma-v1-2026-08-13.json">Download the complete public evidence manifest →</a><br>
+       <a href="records/alphazuma-v1-2026-08-13.sha256">Manifest SHA-256 sidecar →</a></p>
+  </section>
+
+  <noscript><p class="error">JavaScript is disabled. The complete evidence is still available in the linked JSON manifest.</p></noscript>
+</main>
+
+<footer>
+  AlphaZuma V1 · structured-state simulator category · evidence frozen 2026-08-13 · © 2026 aispeedrun.ai
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function shortHash(value) { return esc(value.slice(0, 15) + "…" + value.slice(-8)); }
+  function time(value) { return Number(value).toFixed(2) + " s"; }
+
+  fetch("records/alphazuma-v1-2026-08-13.json", { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("manifest HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (release) {
+      var records = release.records;
+      var leads = records.filter(function (record) { return record.human_reference.cross_domain_numerical_lead; });
+      document.getElementById("statRuns").textContent = records.length;
+      document.getElementById("statVideos").textContent = records.filter(function (record) { return record.media.video; }).length;
+      document.getElementById("statLeads").textContent = leads.length;
+
+      document.getElementById("leadGrid").innerHTML = leads.map(function (record) {
+        var delta = Math.abs(record.human_reference.cross_domain_delta_seconds).toFixed(2);
+        return '<a class="lead-card" href="#adv-' + record.adv_level + '">' +
+          '<div class="level">ADV ' + record.adv_level + ' · ' + esc(record.display_name) + '</div>' +
+          '<div class="time">' + time(record.time.seconds) + '</div>' +
+          '<div class="delta">' + delta + ' s numerically lower</div>' +
+          '<p>Human board displays ' + time(record.human_reference.displayed_seconds) + '. Different timing domain.</p></a>';
+      }).join("");
+
+      document.getElementById("recordRows").innerHTML = records.map(function (record) {
+        var stats = record.evaluation.selected_model_level_stats;
+        var lead = record.human_reference.cross_domain_numerical_lead;
+        return '<tr class="' + (lead ? "lead" : "") + '">' +
+          '<td><strong>Adv ' + record.adv_level + '</strong><br><span class="sub">' + esc(record.display_name) + '</span></td>' +
+          '<td class="time"><strong>' + time(record.time.seconds) + '</strong>' + (lead ? '<br><span class="lead-tag">NUMERICAL LEAD*</span>' : '') + '</td>' +
+          '<td><a href="' + esc(record.human_reference.url) + '" target="_blank" rel="noopener">' + time(record.human_reference.displayed_seconds) + '</a><br><span class="sub">' + esc(record.human_reference.runner) + ' · original client</span></td>' +
+          '<td class="num">' + stats.wins + ' / ' + stats.attempts + ' wins<br><span class="sub">selected attempt #' + (record.evaluation.attempt_index === null ? "—" : record.evaluation.attempt_index) + '</span></td>' +
+          '<td><code title="' + esc(record.model.sha256) + '">' + esc(record.model.id) + '</code><br><span class="sub">' + record.model.training_steps.toLocaleString() + ' steps</span></td>' +
+          '<td class="num">' + record.seed + '</td>' +
+          '<td><a href="#adv-' + record.adv_level + '">watch</a><br><span class="sub" title="' + esc(record.trajectory_sha256) + '">' + shortHash(record.trajectory_sha256) + '</span></td></tr>';
+      }).join("");
+
+      document.getElementById("videoGrid").innerHTML = records.map(function (record) {
+        var stats = record.evaluation.selected_model_level_stats;
+        return '<article class="run-card" id="adv-' + record.adv_level + '">' +
+          '<video controls preload="none" playsinline poster="' + esc(record.media.poster) + '">' +
+          '<source src="' + esc(record.media.video) + '" type="video/mp4">Your browser does not support MP4 video.</video>' +
+          '<div class="run-body"><div class="run-head"><h3>Adv ' + record.adv_level + ' · ' + esc(record.display_name) + '</h3><div class="run-time">' + time(record.time.seconds) + '</div></div>' +
+          '<div class="run-meta">model=' + esc(record.model.id) + ' · steps=' + record.model.training_steps.toLocaleString() + ' · seed=' + record.seed + ' · score=' + record.score + '<br>' +
+          'blind wins=' + stats.wins + '/' + stats.attempts + ' · tick=' + record.time.native_ticks + ' · trajectory=' + shortHash(record.trajectory_sha256) + '<br>' +
+          'video SHA-256=' + shortHash(record.media.video_sha256) + '</div></div></article>';
+      }).join("");
+
+      document.getElementById("fingerprints").innerHTML = release.models.map(function (model) {
+        return '<div class="fingerprint"><strong>' + esc(model.id) + '</strong> · ' + model.training_steps.toLocaleString() + ' training steps<br>' + esc(model.sha256) + '</div>';
+      }).join("");
+    })
+    .catch(function (error) {
+      ["leadGrid", "recordRows", "videoGrid"].forEach(function (id) {
+        var target = document.getElementById(id);
+        target.innerHTML = '<div class="error">Evidence manifest could not be loaded: ' + esc(error.message) + '</div>';
+      });
+    });
+})();
+</script>
+</body>
+</html>

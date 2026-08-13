@@ -1,0 +1,970 @@
+{
+  "schema": "aispeedrun.alphazuma-v1-release",
+  "version": 1,
+  "release_id": "alphazuma-v1-structured-state-2026-08-13",
+  "release_date": "2026-08-13",
+  "status": "PUBLISHED_EVIDENCE",
+  "title": "AlphaZuma V1 structured-state individual-level records",
+  "claims": {
+    "verified_blind_simulator_records": 14,
+    "cross_domain_numerical_leads_vs_current_human_displayed_times": 4,
+    "original_client_rta_world_record_claims": 0
+  },
+  "category_contract": {
+    "id": "structured-state-deterministic-simulator-native-tick-v1",
+    "policy_input": "actor-observable structured state; no rendered pixels and no privileged debug state; tunnel-hidden balls omitted",
+    "policy_architecture": "entity 1D CNN plus attention plus MLP",
+    "action_space": "wait/fire/swap plus one of 180 aim bins",
+    "action_selection": "deterministic argmax with actor-observable masks",
+    "clock": "native simulator ticks at 100 Hz from reset to terminal win",
+    "input_profile": {
+      "id": "elite-human-v1",
+      "reaction_delay_ticks": 12,
+      "reaction_delay_milliseconds": 120,
+      "max_aim_speed_degrees_per_second": 1080.0,
+      "max_aim_acceleration_degrees_per_second_squared": 18000.0,
+      "minimum_button_interval_ticks": 5,
+      "minimum_button_interval_milliseconds": 50
+    },
+    "rendering_role": "post-hoc simulator visualization only; pixels never enter the policy",
+    "not_equivalent_to": [
+      "original Zuma's Revenge executable RTA",
+      "Speedrun.com PC individual-level timing",
+      "a vision-controlled run"
+    ]
+  },
+  "human_reference": {
+    "source": "https://www.speedrun.com/zumas_revenge/levels",
+    "checked_utc_date": "2026-08-13",
+    "use": "context only; displayed leaderboard seconds are not a shared timing domain"
+  },
+  "evaluations": [
+    {
+      "id": "morning-paired-multimodel-blind-512",
+      "status": "COMPLETE",
+      "aggregate_sha256": "sha256:b82e017511d39540f17e28ab50bfa451cdac9804f2b67b7764762eb94d8621c8",
+      "preregistration_sha256": "sha256:55543e20ecae3fac92072d8c40fcb65c686183cd292128d7504aa76eb0a4d3ad",
+      "models_manifest_sha256": "sha256:5f9c76008d70e6ce8c156916d6a1b214ad34509399a3142f44d4158e382408e0",
+      "levels": 16,
+      "models": 2,
+      "attempts_per_level_per_model": 16,
+      "total_attempts": 512,
+      "seed_design": "paired unseen seeds across two frozen models",
+      "selection_rule": "fastest winning formal blind attempt per level across frozen models",
+      "all_validation_checks_passed": true
+    },
+    {
+      "id": "jungle2-independent-blind-352",
+      "status": "PASS",
+      "evaluation_sha256": "sha256:8af20964e41d18ad967a5432784b5f4acef75bc1ab94f6a5b1801b0ed25405e9",
+      "preregistration_sha256": "sha256:6c9ecdae6ad42c2eefb1e987ea25840b13ca8985ab3cce73b53b23dbbd377005",
+      "frozen_checkpoints": 11,
+      "attempts_per_checkpoint": 32,
+      "total_attempts": 352,
+      "selected_candidate_replay_repetitions": 3,
+      "selection_rule": "first sub-12 candidate by preregistered ranking",
+      "selected_replays_identical": true
+    }
+  ],
+  "models": [
+    {
+      "id": "step-0786432",
+      "training_steps": 786432,
+      "sha256": "sha256:8ef60bc39a907e2b1aac140608055665e4d5a0dd55d08cb3a7bd927938f4ffe3"
+    },
+    {
+      "id": "baseline-v1",
+      "training_steps": 2621440,
+      "sha256": "sha256:aeb6385c6df3faa0e720b43dd52853284807a25eaf2e4d0da4dcdc0769c4f5b6"
+    },
+    {
+      "id": "selected-overnight",
+      "training_steps": 16252928,
+      "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+    }
+  ],
+  "records": [
+    {
+      "adv_level": 1,
+      "environment_level_id": "Jungle1",
+      "display_name": "Shipwrecked!",
+      "time": {
+        "native_ticks": 1099,
+        "seconds": 10.99,
+        "clock_hz": 100
+      },
+      "score": 1450,
+      "seed": 710000010,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:943a649daccf1b46c8a9c49f0d7e4bec2eecca33ef52f754d0d011053bdbae27",
+      "decisions": 1099,
+      "desired_action_counts": {
+        "wait": 1050,
+        "fire": 31,
+        "swap": 18
+      },
+      "executed_action_counts": {
+        "wait": 1050,
+        "fire": 31,
+        "swap": 18
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 16,
+          "truncations": 0
+        },
+        "attempt_index": 10,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 6,
+        "runner": "UfahTrainer8",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/y2nwn17y",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 4.99,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv01-shipwrecked-10.99s.mp4",
+        "video_sha256": "sha256:905e424304770ed01dbb2afce55191358f4a382d66f4f6c9eddd8765d08bde76",
+        "video_bytes": 978574,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 13.02,
+        "poster": "media/alphazuma-v1/adv01-shipwrecked-10.99s-poster.png",
+        "poster_sha256": "sha256:401f98786f34c620b1e3395b93613a2491f99380ff53ee4694daa682dd749fad"
+      }
+    },
+    {
+      "adv_level": 2,
+      "environment_level_id": "Jungle2",
+      "display_name": "Castaway",
+      "time": {
+        "native_ticks": 1110,
+        "seconds": 11.1,
+        "clock_hz": 100
+      },
+      "score": 2010,
+      "seed": 20300823,
+      "model": {
+        "id": "step-0786432",
+        "training_steps": 786432,
+        "sha256": "sha256:8ef60bc39a907e2b1aac140608055665e4d5a0dd55d08cb3a7bd927938f4ffe3"
+      },
+      "trajectory_sha256": "sha256:82acdf6fd2c4ec075f195d46de8c031db691b569659acba158cd5da0c3bbd115",
+      "decisions": 1110,
+      "desired_action_counts": {
+        "wait": 1054,
+        "fire": 31,
+        "swap": 25
+      },
+      "executed_action_counts": {
+        "wait": 1054,
+        "fire": 31,
+        "swap": 25
+      },
+      "evaluation": {
+        "id": "jungle2-independent-blind-352",
+        "selected_model_level_stats": {
+          "attempts": 32,
+          "wins": 14,
+          "truncations": 1
+        },
+        "attempt_index": null,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 12,
+        "runner": "WYL071018",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/zpd01drz",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": -0.9,
+        "cross_domain_numerical_lead": true,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv02-jungle2-11.10s.mp4",
+        "video_sha256": "sha256:50de5b4f7e017defffef7ce83a949eb8da6afb333758d6358be6049fce5dd553",
+        "video_bytes": 807210,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 696,
+        "fps": 50,
+        "duration_seconds": 13.12,
+        "poster": "media/alphazuma-v1/adv02-jungle2-11.10s-poster.png",
+        "poster_sha256": "sha256:d30aa92b8840cc1099237735f1c3bcb94302d802e42f18ead4d460016cce8dba"
+      }
+    },
+    {
+      "adv_level": 3,
+      "environment_level_id": "Jungle3",
+      "display_name": "Echo Beach",
+      "time": {
+        "native_ticks": 1837,
+        "seconds": 18.37,
+        "clock_hz": 100
+      },
+      "score": 2170,
+      "seed": 710000031,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:4fb227959bd09030a0e82403bfd8d61ba161d2ae88b800a5eab076ba829ce8a4",
+      "decisions": 1837,
+      "desired_action_counts": {
+        "wait": 1743,
+        "fire": 54,
+        "swap": 40
+      },
+      "executed_action_counts": {
+        "wait": 1743,
+        "fire": 54,
+        "swap": 40
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 16,
+          "truncations": 0
+        },
+        "attempt_index": 15,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 7,
+        "runner": "LookingForDreams",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/zgepd6ey",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 11.37,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv03-echo-beach-18.37s.mp4",
+        "video_sha256": "sha256:697cb53952b7e4e6d6e02690f25703350b46a95f83a2d1fa050ab10437bc81bf",
+        "video_bytes": 1276822,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 20.4,
+        "poster": "media/alphazuma-v1/adv03-echo-beach-18.37s-poster.png",
+        "poster_sha256": "sha256:3a482a8100e83c98dc75b89759bd533f5c882c8446c7df1f4c5cd9d54e662bc9"
+      }
+    },
+    {
+      "adv_level": 4,
+      "environment_level_id": "Jungle4",
+      "display_name": "Bones of an Idol",
+      "time": {
+        "native_ticks": 1697,
+        "seconds": 16.97,
+        "clock_hz": 100
+      },
+      "score": 2350,
+      "seed": 710000033,
+      "model": {
+        "id": "baseline-v1",
+        "training_steps": 2621440,
+        "sha256": "sha256:aeb6385c6df3faa0e720b43dd52853284807a25eaf2e4d0da4dcdc0769c4f5b6"
+      },
+      "trajectory_sha256": "sha256:87ac0a81b7efa2d4a4631fe94dfc7f985adb99020dc78e9b97de28cd43a93ae4",
+      "decisions": 1697,
+      "desired_action_counts": {
+        "wait": 1609,
+        "fire": 49,
+        "swap": 39
+      },
+      "executed_action_counts": {
+        "wait": 1609,
+        "fire": 49,
+        "swap": 39
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 11,
+          "truncations": 4
+        },
+        "attempt_index": 1,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 7,
+        "runner": "LookingForDreams",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/z5prp15m",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 9.97,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv04-bones-of-an-idol-16.97s.mp4",
+        "video_sha256": "sha256:e0b90281609b3088c4e249acc8cdc610d3cf55dc18419f6d34dc92434e937559",
+        "video_bytes": 1208431,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 19.0,
+        "poster": "media/alphazuma-v1/adv04-bones-of-an-idol-16.97s-poster.png",
+        "poster_sha256": "sha256:75f27c21dccd76c7cd1f7f8a6738d5e95f31f0468248a718d9d1bee4b43b161c"
+      }
+    },
+    {
+      "adv_level": 6,
+      "environment_level_id": "jungle6",
+      "display_name": "Jungle Clearing",
+      "time": {
+        "native_ticks": 2364,
+        "seconds": 23.64,
+        "clock_hz": 100
+      },
+      "score": 2550,
+      "seed": 710000058,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:1c500b97601f2af15f6bd48fff9fe458421b17027e7f543a9bd78ebe7acd91bd",
+      "decisions": 2364,
+      "desired_action_counts": {
+        "wait": 2245,
+        "fire": 70,
+        "swap": 49
+      },
+      "executed_action_counts": {
+        "wait": 2245,
+        "fire": 70,
+        "swap": 49
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 16,
+          "truncations": 0
+        },
+        "attempt_index": 10,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 18,
+        "runner": "WYL071018",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/yd13e6xy",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 5.64,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv06-jungle-clearing-23.64s.mp4",
+        "video_sha256": "sha256:e098d840a39da3823ec753a358a8f1ab40a0e07ad0523b4902fe03bab911f5aa",
+        "video_bytes": 1803028,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 25.66,
+        "poster": "media/alphazuma-v1/adv06-jungle-clearing-23.64s-poster.png",
+        "poster_sha256": "sha256:6b2905f6c35727cc5e4a4d775fc8ca77f601d60e25499d9d263285b29148be78"
+      }
+    },
+    {
+      "adv_level": 8,
+      "environment_level_id": "Jungle8",
+      "display_name": "Nasal Passage",
+      "time": {
+        "native_ticks": 2373,
+        "seconds": 23.73,
+        "clock_hz": 100
+      },
+      "score": 2640,
+      "seed": 710000090,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:094db49b1d6ff86066efe8e08b461510b47c0ada80fa136be6128bcc38783cd1",
+      "decisions": 2373,
+      "desired_action_counts": {
+        "wait": 2252,
+        "fire": 70,
+        "swap": 51
+      },
+      "executed_action_counts": {
+        "wait": 2252,
+        "fire": 70,
+        "swap": 51
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 16,
+          "truncations": 0
+        },
+        "attempt_index": 10,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 8,
+        "runner": "WYL071018",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/zx0336gz",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 15.73,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv08-nasal-passage-23.73s.mp4",
+        "video_sha256": "sha256:905856d6156aaf7c223f09095877f04cc865a5b0271a33d4eecbdf33895345a4",
+        "video_bytes": 1637698,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 25.76,
+        "poster": "media/alphazuma-v1/adv08-nasal-passage-23.73s-poster.png",
+        "poster_sha256": "sha256:8fbda7d956f6223fe9b20e4670f43e155cbf827adba390cef97a46cb32bc6ba9"
+      }
+    },
+    {
+      "adv_level": 9,
+      "environment_level_id": "Jungle9",
+      "display_name": "Creeper Copse",
+      "time": {
+        "native_ticks": 4204,
+        "seconds": 42.04,
+        "clock_hz": 100
+      },
+      "score": 6480,
+      "seed": 710000098,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:74f2ef556cc349a0c4b5c18c476b83398b9ccbf99b70405df0ed8b45942241d7",
+      "decisions": 4204,
+      "desired_action_counts": {
+        "wait": 3996,
+        "fire": 126,
+        "swap": 82
+      },
+      "executed_action_counts": {
+        "wait": 3996,
+        "fire": 126,
+        "swap": 82
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 6,
+          "truncations": 1
+        },
+        "attempt_index": 2,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 30,
+        "runner": "Leshik_Doshik",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/y8vnel1z",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 12.04,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv09-creeper-copse-42.04s.mp4",
+        "video_sha256": "sha256:1bf964fc941be0909f1db0ce53e1a323027f2c07a0ffd81c6df88459f47aab8a",
+        "video_bytes": 2910167,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 44.06,
+        "poster": "media/alphazuma-v1/adv09-creeper-copse-42.04s-poster.png",
+        "poster_sha256": "sha256:ce312a2b3cc2f4de6ff8153985a0d27584c0bc1a078f61f78e51f0d7ae70f331"
+      }
+    },
+    {
+      "adv_level": 10,
+      "environment_level_id": "Jungle10",
+      "display_name": "Darkness Falls",
+      "time": {
+        "native_ticks": 2135,
+        "seconds": 21.35,
+        "clock_hz": 100
+      },
+      "score": 3280,
+      "seed": 710000114,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:4484f9738305d878bd3c297cdd1968a81400bb7f61bc2e1033c09a8bf21fddbd",
+      "decisions": 2135,
+      "desired_action_counts": {
+        "wait": 2023,
+        "fire": 63,
+        "swap": 49
+      },
+      "executed_action_counts": {
+        "wait": 2023,
+        "fire": 63,
+        "swap": 49
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 15,
+          "truncations": 1
+        },
+        "attempt_index": 2,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 25,
+        "runner": "Leshik_Doshik",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/yv25oe6m",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": -3.65,
+        "cross_domain_numerical_lead": true,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv10-darkness-falls-21.35s.mp4",
+        "video_sha256": "sha256:656349f691ec05a4eb7fce9771d33f6b43d4a411f6f5194aff5c29cce725e758",
+        "video_bytes": 1767833,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 23.38,
+        "poster": "media/alphazuma-v1/adv10-darkness-falls-21.35s-poster.png",
+        "poster_sha256": "sha256:ee6b8e09e9200771181d8b5acaca63bb674f9862999c5782b33d4e0221435b96"
+      }
+    },
+    {
+      "adv_level": 11,
+      "environment_level_id": "village1",
+      "display_name": "Watering Hole",
+      "time": {
+        "native_ticks": 3090,
+        "seconds": 30.9,
+        "clock_hz": 100
+      },
+      "score": 3180,
+      "seed": 710000136,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:576f64d78316888434fe098ef101c13c0106814a8f361313fc5126056e5ddd3a",
+      "decisions": 3090,
+      "desired_action_counts": {
+        "wait": 2931,
+        "fire": 92,
+        "swap": 67
+      },
+      "executed_action_counts": {
+        "wait": 2931,
+        "fire": 92,
+        "swap": 67
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 15,
+          "truncations": 0
+        },
+        "attempt_index": 8,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 13,
+        "runner": "justcater",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/m7wkw79z",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 17.9,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv11-watering-hole-30.90s.mp4",
+        "video_sha256": "sha256:e0a138bc99876154e67244547594a154f6f7cce0e4e22bf940639b3bd7af9460",
+        "video_bytes": 2442735,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 32.92,
+        "poster": "media/alphazuma-v1/adv11-watering-hole-30.90s-poster.png",
+        "poster_sha256": "sha256:52de4acf9483559c65fc1b329ab92a242af596092ec46ce862691d85c6d6ebf6"
+      }
+    },
+    {
+      "adv_level": 12,
+      "environment_level_id": "village2",
+      "display_name": "Overgrown Plaza",
+      "time": {
+        "native_ticks": 2368,
+        "seconds": 23.68,
+        "clock_hz": 100
+      },
+      "score": 3540,
+      "seed": 710000153,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:41c249a6ffa89176c2ae218eedf7946e783c30c2f5a983b4ab089f911d22d037",
+      "decisions": 2368,
+      "desired_action_counts": {
+        "wait": 2247,
+        "fire": 70,
+        "swap": 51
+      },
+      "executed_action_counts": {
+        "wait": 2247,
+        "fire": 70,
+        "swap": 51
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 16,
+          "truncations": 0
+        },
+        "attempt_index": 9,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 24,
+        "runner": "Zanum",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/y4gp2pdy",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": -0.32,
+        "cross_domain_numerical_lead": true,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv12-overgrown-plaza-23.68s.mp4",
+        "video_sha256": "sha256:56b7b05e6dadf0137613a5c3d81a60c5faf0cf4a6dd7b0d692d8309b7d2db54d",
+        "video_bytes": 1596855,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 25.7,
+        "poster": "media/alphazuma-v1/adv12-overgrown-plaza-23.68s-poster.png",
+        "poster_sha256": "sha256:f005cd78ad3e772826e4e4bb68137071a20d09b1017cc3743245f7d3b19121ab"
+      }
+    },
+    {
+      "adv_level": 14,
+      "environment_level_id": "village4",
+      "display_name": "Sandspirals",
+      "time": {
+        "native_ticks": 4277,
+        "seconds": 42.77,
+        "clock_hz": 100
+      },
+      "score": 6640,
+      "seed": 710000168,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:1f3daccb86046e9c616cf3a1436cce4cbb766161a4e30e1cbdbdb00b031ccfc6",
+      "decisions": 4277,
+      "desired_action_counts": {
+        "wait": 4060,
+        "fire": 128,
+        "swap": 89
+      },
+      "executed_action_counts": {
+        "wait": 4060,
+        "fire": 128,
+        "swap": 89
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 13,
+          "truncations": 1
+        },
+        "attempt_index": 8,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 29,
+        "runner": "WYL071018",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/y8x9e2wm",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 13.77,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv14-sandspirals-42.77s.mp4",
+        "video_sha256": "sha256:982770c14f89a012ad14680fc0d3f320b3ab2021295d22d8c3c5a46597750c82",
+        "video_bytes": 3194608,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 44.8,
+        "poster": "media/alphazuma-v1/adv14-sandspirals-42.77s-poster.png",
+        "poster_sha256": "sha256:149a50ebd6214fee35180198b03ef40cf66c61c5868c3c8020a1d32506f14658"
+      }
+    },
+    {
+      "adv_level": 15,
+      "environment_level_id": "village5",
+      "display_name": "Abandoned Well",
+      "time": {
+        "native_ticks": 4014,
+        "seconds": 40.14,
+        "clock_hz": 100
+      },
+      "score": 5210,
+      "seed": 710000189,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:543b3e5a5417fa97cdee82f2bd646ad37655ad58ad1e1b582e348d603734d3ff",
+      "decisions": 4014,
+      "desired_action_counts": {
+        "wait": 3815,
+        "fire": 120,
+        "swap": 79
+      },
+      "executed_action_counts": {
+        "wait": 3815,
+        "fire": 120,
+        "swap": 79
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 2,
+          "truncations": 14
+        },
+        "attempt_index": 13,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 9,
+        "runner": "LookingForDreams",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/z5xplojy",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 31.14,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv15-abandoned-well-40.14s.mp4",
+        "video_sha256": "sha256:3483007af881373c502b92f3eeca7a17b83fec0ec26775e5ca243ebe3ae597d9",
+        "video_bytes": 2724837,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 42.16,
+        "poster": "media/alphazuma-v1/adv15-abandoned-well-40.14s-poster.png",
+        "poster_sha256": "sha256:e38c42e835513689e09991c8a97d93cea1365ce99552a16c820914daba9ff72f"
+      }
+    },
+    {
+      "adv_level": 17,
+      "environment_level_id": "village7",
+      "display_name": "Seven Sides (minus one)",
+      "time": {
+        "native_ticks": 2464,
+        "seconds": 24.64,
+        "clock_hz": 100
+      },
+      "score": 4920,
+      "seed": 710000218,
+      "model": {
+        "id": "baseline-v1",
+        "training_steps": 2621440,
+        "sha256": "sha256:aeb6385c6df3faa0e720b43dd52853284807a25eaf2e4d0da4dcdc0769c4f5b6"
+      },
+      "trajectory_sha256": "sha256:9480cb831d58831f2156d9a888cbe42904a82676fe8afda0d9f9dcd36a32c221",
+      "decisions": 2464,
+      "desired_action_counts": {
+        "wait": 2339,
+        "fire": 71,
+        "swap": 54
+      },
+      "executed_action_counts": {
+        "wait": 2339,
+        "fire": 71,
+        "swap": 54
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 1,
+          "truncations": 9
+        },
+        "attempt_index": 10,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 41,
+        "runner": "Zanum",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/y805d3dm",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": -16.36,
+        "cross_domain_numerical_lead": true,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv17-seven-sides-24.64s.mp4",
+        "video_sha256": "sha256:b51affb7410072bc013a8ec16b0922794f571f3b624e4e82e1df112a90276126",
+        "video_bytes": 1674643,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 26.66,
+        "poster": "media/alphazuma-v1/adv17-seven-sides-24.64s-poster.png",
+        "poster_sha256": "sha256:b02ebf534acb6e7735b0d9f432eee78e9c38ec09ef74e56998c4a3c5a7eec8b2"
+      }
+    },
+    {
+      "adv_level": 18,
+      "environment_level_id": "village8",
+      "display_name": "Vines of Vengeance",
+      "time": {
+        "native_ticks": 5489,
+        "seconds": 54.89,
+        "clock_hz": 100
+      },
+      "score": 6210,
+      "seed": 710000225,
+      "model": {
+        "id": "selected-overnight",
+        "training_steps": 16252928,
+        "sha256": "sha256:0d2193c864d68644a716711fd77abb553f6727807f7de2f0a81acf7e3bec1579"
+      },
+      "trajectory_sha256": "sha256:6f8bfcf5a3c2f2c28ca99ea188d2c797faaf0a7ff2593dd7fed7f5a71de74adf",
+      "decisions": 5489,
+      "desired_action_counts": {
+        "wait": 5216,
+        "fire": 164,
+        "swap": 109
+      },
+      "executed_action_counts": {
+        "wait": 5216,
+        "fire": 164,
+        "swap": 109
+      },
+      "evaluation": {
+        "id": "morning-paired-multimodel-blind-512",
+        "selected_model_level_stats": {
+          "attempts": 16,
+          "wins": 8,
+          "truncations": 7
+        },
+        "attempt_index": 1,
+        "pre_render_identity_match": true,
+        "rendered_identity_match": true
+      },
+      "human_reference": {
+        "category": "original-client Any% IL",
+        "displayed_seconds": 37,
+        "runner": "Leshik_Doshik",
+        "url": "https://www.speedrun.com/zumas_revenge/runs/ydwjw6wm",
+        "checked_utc_date": "2026-08-13",
+        "cross_domain_delta_seconds": 17.89,
+        "cross_domain_numerical_lead": false,
+        "comparable_for_official_record_claim": false
+      },
+      "media": {
+        "video": "media/alphazuma-v1/adv18-vines-54.89s.mp4",
+        "video_sha256": "sha256:c219389f5d30f67d7e60aa3cf511e340df54b979c8951edc62891b5d2b0ddbc4",
+        "video_bytes": 3610675,
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "width": 800,
+        "height": 736,
+        "fps": 50,
+        "duration_seconds": 56.92,
+        "poster": "media/alphazuma-v1/adv18-vines-54.89s-poster.png",
+        "poster_sha256": "sha256:ed1410d14d31a6d72eaa5449962023715b0017bee15d16678f8b1f3de445f884"
+      }
+    }
+  ]
+}
